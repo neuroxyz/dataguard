@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import textwrap
@@ -44,8 +45,15 @@ SCRIPT = textwrap.dedent(
 
 
 def test_streaming_500k_fingerprints_stays_under_budget() -> None:
+    # pytest-cov would otherwise trace the subprocess, and its bookkeeping counts as memory.
+    env = {k: v for k, v in os.environ.items() if not k.startswith(("COV_CORE", "COVERAGE"))}
     out = subprocess.run(
-        [sys.executable, "-c", SCRIPT], capture_output=True, text=True, check=True, timeout=600
+        [sys.executable, "-c", SCRIPT],
+        capture_output=True,
+        text=True,
+        check=True,
+        timeout=600,
+        env=env,
     )
     result = json.loads(out.stdout.strip().splitlines()[-1])
     assert result["used_mb"] < result["budget_mb"], result
