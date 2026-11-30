@@ -1,6 +1,6 @@
 """Data checks. Importing this package registers every built-in check."""
 
-from dataguard.checks import empty_batch, nonfinite
+from dataguard.checks import empty_batch, nonfinite, normalization
 from dataguard.checks.base import Check, CheckRegistry, register_check, registered_checks
 
 __all__ = [
@@ -8,6 +8,7 @@ __all__ = [
     "CheckRegistry",
     "empty_batch",
     "nonfinite",
+    "normalization",
     "register_check",
     "registered_checks",
 ]
