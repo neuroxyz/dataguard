@@ -15,6 +15,7 @@ from dataguard.core.fingerprint import (
     exact_hash,
     hamming,
     image_phash,
+    thumbnail,
 )
 from dataguard.core.stats import StateStore
 
@@ -34,8 +35,8 @@ class _ValState:
     def __init__(self, state: StateStore) -> None:
         cap = max(1000, state.budget_bytes(0.03) // 200)
         self.exact = FingerprintStore(min(100_000, cap))
-        self.phash = PhashIndex(min(50_000, cap))
-        self.positions: dict[tuple[int, int], tuple[int, int, int]] = {}
+        self.phash = PhashIndex(min(50_000, cap), thumbnails=True)
+        self.positions: dict[tuple[int, int], tuple[int, int, np.ndarray[Any, Any]]] = {}
         self.stable = 0
         self.changed = 0
         self.flipped = 0
@@ -58,7 +59,8 @@ class ValAugmentation(Check):
     default_config: ClassVar[dict[str, Any]] = {
         "min_changed": 3,
         "min_changed_fraction": 0.05,
-        "position_distance": 16,
+        "flip_tolerance": 0.35,
+        "crop_tolerance": 0.8,
         "near_distance": 6,
         "flip_distance": 4,
     }
@@ -82,11 +84,12 @@ class ValAugmentation(Check):
                     vs.stable += 1
                 continue
             vs.exact.add(key, view.split, view.step, int(indices[i]), view.epoch)
+            thumb = thumbnail(item, leaf.layout)
             if view.epoch >= 1:
-                self._compare(vs, leaf, item, key, ph, pos, view.epoch)
-            vs.phash.add(ph, view.split, view.step, int(indices[i]), view.epoch, key)
+                self._compare(vs, leaf, item, key, ph, thumb, pos, view.epoch)
+            vs.phash.add(ph, view.split, view.step, int(indices[i]), view.epoch, key, thumb=thumb)
             if pos not in vs.positions and len(vs.positions) < _POS_CAP:
-                vs.positions[pos] = (key, ph, view.epoch)
+                vs.positions[pos] = (key, view.epoch, thumb)
         return self._report(view, leaf, vs)
 
     def _compare(
@@ -96,31 +99,47 @@ class ValAugmentation(Check):
         item: np.ndarray[Any, Any],
         key: int,
         ph: int,
+        thumb: np.ndarray[Any, Any],
         pos: tuple[int, int],
         epoch: int,
     ) -> None:
+        # Hash matches between low-detail images are common, and with a shuffled loader the
+        # same position holds a different item; a thumbnail comparison confirms that an
+        # earlier item really is this one, flipped or cropped.
         cfg = self.config
         flipped = image_phash(item, leaf.layout, flip=True)
+        thumb_flipped = thumb.reshape(8, 8)[:, ::-1].reshape(-1)
         # A mirror-symmetric image hashes the same flipped or not, so it cannot reveal a flip.
         can_flip = hamming(ph, flipped) > cfg["flip_distance"]
         earlier = vs.positions.get(pos)
-        if earlier is not None and earlier[2] < epoch and earlier[0] != key:
-            d, df = hamming(ph, earlier[1]), hamming(flipped, earlier[1])
-            if can_flip and df <= cfg["flip_distance"] and df < d:
+        if earlier is not None and earlier[1] < epoch and earlier[0] != key:
+            if can_flip and _distance(thumb_flipped, earlier[2]) <= cfg["flip_tolerance"]:
                 vs.changed += 1
                 vs.flipped += 1
                 return
-            if d <= cfg["position_distance"]:
+            if _distance(thumb, earlier[2]) <= cfg["crop_tolerance"]:
                 vs.changed += 1
                 return
         if can_flip:
-            for _, rec in vs.phash.query(flipped, int(cfg["flip_distance"])):
-                if rec.epoch < epoch and rec.value != key:
+            for _, slot in vs.phash.query_slots(flipped, int(cfg["flip_distance"])):
+                rec, stored = vs.phash.record(slot), vs.phash.thumbnail(slot)
+                if (
+                    rec.epoch < epoch
+                    and rec.value != key
+                    and stored is not None
+                    and _distance(thumb_flipped, stored) <= cfg["flip_tolerance"]
+                ):
                     vs.changed += 1
                     vs.flipped += 1
                     return
-        for _, rec in vs.phash.query(ph, int(cfg["near_distance"])):
-            if rec.epoch < epoch and rec.value != key:
+        for _, slot in vs.phash.query_slots(ph, int(cfg["near_distance"])):
+            rec, stored = vs.phash.record(slot), vs.phash.thumbnail(slot)
+            if (
+                rec.epoch < epoch
+                and rec.value != key
+                and stored is not None
+                and _distance(thumb, stored) <= cfg["crop_tolerance"]
+            ):
                 vs.changed += 1
                 return
 
@@ -159,3 +178,7 @@ class ValAugmentation(Check):
                 fix=FIXES,
             )
         ]
+
+
+def _distance(a: np.ndarray[Any, Any], b: np.ndarray[Any, Any]) -> float:
+    return float(np.abs(a.astype(np.float32) - b.astype(np.float32)).mean())
