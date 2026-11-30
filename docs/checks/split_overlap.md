@@ -5,7 +5,7 @@
 | code | severity | when |
 |---|---|---|
 | `exact_overlap` | error | identical items in train and val/test |
-| `near_duplicate` | warning | images within 4 bits of average hash (confirmed by thumbnail) or token sequences with MinHash Jaccard >= 0.9 |
+| `near_duplicate` | warning | images within 2 bits of average hash (confirmed by an 8x8 thumbnail) or token sequences with MinHash Jaccard >= 0.9; reported above 5% of checked items |
 
 ## Why it hurts
 
@@ -54,13 +54,13 @@ Set options per check with `dg.configure(checks={"split_overlap": {...}})` or
 | `min_batches` | `3` |
 | `min_matches` | `3` |
 | `min_rate` | `0.01` |
-| `near_min_rate` | `0.02` |
-| `phash_distance` | `4` |
-| `thumbnail_tolerance` | `0.35` |
+| `near_min_rate` | `0.05` |
+| `phash_distance` | `2` |
+| `thumbnail_tolerance` | `0.2` |
 | `minhash_threshold` | `0.9` |
 
 Disable the check with `dg.configure(disable=["split_overlap"])`.
 
 ## Known false positives
 
-Real datasets contain natural near-duplicates across splits. On CIFAR-10 the measured near-duplicate rate between a 3,000-image train subset and a 600-image validation subset is 2-6%, just above the 2% reporting line, so clean CIFAR-10 runs get a near_duplicate warning. On low-detail images such as MNIST digits most test images match some training image at 8x8, so the warning is not meaningful there; set phash_distance to 0 to keep only exact-hash matching. Tabular data is fingerprinted by exact row only, so noisy tabular copies are missed. See benchmarks/KNOWN_LIMITATIONS.md for measurements and a proposed threshold change.
+Real datasets contain natural near-duplicates across splits; the defaults (hash distance <= 2, thumbnail difference <= 0.2, reporting above 5%) keep clean CIFAR-10 below the line. Low-detail images are different: on clean MNIST about 36% of test digits match a training digit, so `near_duplicate` is not meaningful there. Use `dg.configure(checks={"split_overlap": {"near_min_rate": 1.1}})` to keep only exact overlap. Tabular data is fingerprinted by exact row only, so noisy tabular copies are missed. See [Known limitations](../limitations.md).

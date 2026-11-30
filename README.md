@@ -84,7 +84,7 @@ expected check reported the injected bug at warning or error level.
 |---|---|---|---|---|
 | double_normalization | `normalization` | 1/1 | 1/1 | 1/1 |
 | label_out_of_range | `labels` | 3/3 | 3/3 | 3/3 |
-| labels_permuted_once | `label_learnability` | 3/3 | 3/3 | 3/3 |
+| labels_permuted_once | `label_learnability` | 3/3 | 2/3 (missed: vision) | 3/3 |
 | labels_shuffled_per_epoch | `label_consistency` | 3/3 | 3/3 | 3/3 |
 | mask_all_ones | `padding_mask` | 1/1 | 1/1 | 1/1 |
 | mask_inverted | `padding_mask` | 1/1 | 1/1 | 1/1 |
@@ -101,16 +101,16 @@ expected check reported the injected bug at warning or error level.
 | val_random_flip | `val_augmentation` | 1/1 | 1/1 | 1/1 |
 | val_unnormalized | `split_drift` | 2/2 | 2/2 | 2/2 |
 | wrong_vocab_size | `tokenizer` | 1/1 | 1/1 | 1/1 |
-| **clean runs with any false warning** | | 4/11 | 2/11 | 4/11 |
-| **epoch-time overhead (CPU)** | | +5.3% | +42.4% loop, +30.2% Keras fit | -14.7% (noise) |
+| **clean runs with any false warning** | | 0/11 | 0/11 | 0/11 |
+| **epoch-time overhead (CPU)** | | +7.2% | +3.4% loop, +11.4% Keras fit | +0.6% |
 
-All false warnings came from CIFAR-10: mostly `split_overlap` near-duplicates (the CIFAR-10
-test set naturally contains images very close to training images, measured at 2-6% of our
-validation subset, just above the 2% reporting line) and occasional `val_augmentation`
-reports. Their causes and a tested threshold proposal are in
-[KNOWN_LIMITATIONS](benchmarks/KNOWN_LIMITATIONS.md). Full tables, first-detection steps and
-the overhead chart are in [benchmarks/results](benchmarks/results/results.md); reproduce them
-with `python -m benchmarks.run --quick`.
+The two misses are explained in [KNOWN_LIMITATIONS](benchmarks/KNOWN_LIMITATIONS.md): noisy
+tabular copies are not fingerprinted, and in TensorFlow's fast training loop the
+asynchronous queue skipped enough batches that the label probe never reached its 2,000
+items. Overhead numbers come from 3 repeats on a shared CPU and vary between runs (see
+KNOWN_LIMITATIONS). Full tables, first-detection steps and the overhead chart are in
+[benchmarks/results](benchmarks/results/results.md); reproduce them with
+`python -m benchmarks.run --quick`.
 
 ## What it checks
 

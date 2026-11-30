@@ -32,7 +32,7 @@
     "python": "3.12.3",
     "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
     "cpu_count": 8,
-    "dataguard": "0.0.1",
+    "dataguard": "0.1.0",
     "numpy": "2.5.5",
     "torch": "2.15.0+cpu",
     "tensorflow": "2.21.0",
@@ -40,7 +40,7 @@
     "flax": "0.12.12"
   },
   "gpu_note": "no GPU available; all measurements on CPU",
-  "wall_seconds": 1185.0,
+  "wall_seconds": 1171.4,
   "runs": [
     {
       "framework": "torch",
@@ -65,16 +65,16 @@
           "code": "labels_unlearnable",
           "severity": "warning",
           "split": "train",
-          "step": 38,
-          "confidence": 0.541
+          "step": 32,
+          "confidence": 0.42
         }
       ],
       "info": [],
       "final_loss": 2.3076976776123046,
       "training_error": null,
-      "seconds": 4.89,
-      "inspected": 47,
-      "skipped": 26
+      "seconds": 6.74,
+      "inspected": 51,
+      "skipped": 22
     },
     {
       "framework": "tf",
@@ -93,20 +93,12 @@
           "split": "train",
           "step": 47,
           "confidence": 0.99
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 14,
-          "confidence": 0.75
         }
       ],
       "info": [],
       "final_loss": 2.306912422180176,
       "training_error": null,
-      "seconds": 8.4,
+      "seconds": 7.08,
       "inspected": 42,
       "skipped": 31
     },
@@ -129,36 +121,20 @@
           "confidence": 0.99
         },
         {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 1,
-          "confidence": 0.75
-        },
-        {
           "check": "label_learnability",
           "code": "labels_unlearnable",
           "severity": "warning",
           "split": "train",
-          "step": 40,
-          "confidence": 0.385
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "train",
-          "step": 47,
-          "confidence": 0.75
+          "step": 41,
+          "confidence": 0.428
         }
       ],
       "info": [],
       "final_loss": 2.3103894710540773,
       "training_error": null,
-      "seconds": 9.95,
-      "inspected": 57,
-      "skipped": 16
+      "seconds": 10.12,
+      "inspected": 56,
+      "skipped": 17
     },
     {
       "framework": "torch",
@@ -171,36 +147,20 @@
       "first_split": "train",
       "warnings": [
         {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 1,
-          "confidence": 0.75
-        },
-        {
           "check": "label_learnability",
           "code": "labels_unlearnable",
           "severity": "warning",
           "split": "train",
           "step": 31,
           "confidence": 0.412
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "train",
-          "step": 47,
-          "confidence": 0.75
         }
       ],
       "info": [],
       "final_loss": 2.314350461959839,
       "training_error": null,
-      "seconds": 9.71,
-      "inspected": 68,
-      "skipped": 5
+      "seconds": 9.69,
+      "inspected": 67,
+      "skipped": 6
     },
     {
       "framework": "tf",
@@ -208,31 +168,14 @@
       "bug": "labels_permuted_once",
       "seed": 0,
       "expected_check": "label_learnability",
-      "detected": true,
-      "first_step": 70,
-      "first_split": "train",
-      "warnings": [
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 11,
-          "confidence": 0.75
-        },
-        {
-          "check": "label_learnability",
-          "code": "labels_unlearnable",
-          "severity": "warning",
-          "split": "train",
-          "step": 70,
-          "confidence": 0.314
-        }
-      ],
+      "detected": false,
+      "first_step": null,
+      "first_split": null,
+      "warnings": [],
       "info": [],
       "final_loss": 2.306691074371338,
       "training_error": null,
-      "seconds": 7.93,
+      "seconds": 7.53,
       "inspected": 45,
       "skipped": 28
     },
@@ -243,40 +186,24 @@
       "seed": 0,
       "expected_check": "label_learnability",
       "detected": true,
-      "first_step": 36,
+      "first_step": 40,
       "first_split": "train",
       "warnings": [
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 5,
-          "confidence": 0.75
-        },
         {
           "check": "label_learnability",
           "code": "labels_unlearnable",
           "severity": "warning",
           "split": "train",
-          "step": 36,
-          "confidence": 0.428
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "train",
-          "step": 47,
-          "confidence": 0.75
+          "step": 40,
+          "confidence": 0.471
         }
       ],
       "info": [],
       "final_loss": 2.3135157585144044,
       "training_error": null,
-      "seconds": 12.08,
-      "inspected": 58,
-      "skipped": 15
+      "seconds": 9.89,
+      "inspected": 57,
+      "skipped": 16
     },
     {
       "framework": "torch",
@@ -303,30 +230,14 @@
           "split": "train",
           "step": 47,
           "confidence": 0.95
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 1,
-          "confidence": 0.75
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "train",
-          "step": 47,
-          "confidence": 0.75
         }
       ],
       "info": [],
       "final_loss": 1.699440836906433,
       "training_error": null,
-      "seconds": 11.56,
-      "inspected": 69,
-      "skipped": 4
+      "seconds": 10.9,
+      "inspected": 68,
+      "skipped": 5
     },
     {
       "framework": "tf",
@@ -340,27 +251,27 @@
       "warnings": [
         {
           "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
+          "code": "exact_overlap",
+          "severity": "error",
           "split": "val",
-          "step": 5,
-          "confidence": 0.75
+          "step": 0,
+          "confidence": 0.95
         },
         {
           "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
+          "code": "exact_overlap",
+          "severity": "error",
           "split": "train",
           "step": 48,
-          "confidence": 0.75
+          "confidence": 0.95
         }
       ],
       "info": [],
       "final_loss": 1.7125266790390015,
       "training_error": null,
-      "seconds": 6.78,
-      "inspected": 42,
-      "skipped": 31
+      "seconds": 7.18,
+      "inspected": 44,
+      "skipped": 29
     },
     {
       "framework": "jax",
@@ -387,30 +298,14 @@
           "split": "train",
           "step": 47,
           "confidence": 0.95
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 1,
-          "confidence": 0.75
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "train",
-          "step": 47,
-          "confidence": 0.75
         }
       ],
       "info": [],
       "final_loss": 1.6575944662094115,
       "training_error": null,
-      "seconds": 9.24,
-      "inspected": 57,
-      "skipped": 16
+      "seconds": 10.95,
+      "inspected": 58,
+      "skipped": 15
     },
     {
       "framework": "torch",
@@ -431,14 +326,6 @@
           "confidence": 0.75
         },
         {
-          "check": "val_augmentation",
-          "code": "random_val_transform",
-          "severity": "warning",
-          "split": "val",
-          "step": 16,
-          "confidence": 0.642
-        },
-        {
           "check": "split_overlap",
           "code": "near_duplicate",
           "severity": "warning",
@@ -450,9 +337,9 @@
       "info": [],
       "final_loss": 1.699440836906433,
       "training_error": null,
-      "seconds": 9.32,
-      "inspected": 67,
-      "skipped": 6
+      "seconds": 11.18,
+      "inspected": 69,
+      "skipped": 4
     },
     {
       "framework": "tf",
@@ -461,7 +348,7 @@
       "seed": 0,
       "expected_check": "split_overlap",
       "detected": true,
-      "first_step": 47,
+      "first_step": 48,
       "first_split": "train",
       "warnings": [
         {
@@ -477,16 +364,16 @@
           "code": "near_duplicate",
           "severity": "warning",
           "split": "train",
-          "step": 47,
+          "step": 48,
           "confidence": 0.75
         }
       ],
       "info": [],
       "final_loss": 1.7125266790390015,
       "training_error": null,
-      "seconds": 6.8,
-      "inspected": 41,
-      "skipped": 32
+      "seconds": 9.35,
+      "inspected": 50,
+      "skipped": 23
     },
     {
       "framework": "jax",
@@ -518,9 +405,9 @@
       "info": [],
       "final_loss": 1.6575944662094115,
       "training_error": null,
-      "seconds": 9.51,
-      "inspected": 56,
-      "skipped": 17
+      "seconds": 10.03,
+      "inspected": 57,
+      "skipped": 16
     },
     {
       "framework": "torch",
@@ -532,56 +419,6 @@
       "first_step": 10,
       "first_split": "val",
       "warnings": [
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 1,
-          "confidence": 0.75
-        },
-        {
-          "check": "val_augmentation",
-          "code": "random_val_transform",
-          "severity": "warning",
-          "split": "val",
-          "step": 10,
-          "confidence": 0.846
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "train",
-          "step": 47,
-          "confidence": 0.75
-        }
-      ],
-      "info": [],
-      "final_loss": 1.699440836906433,
-      "training_error": null,
-      "seconds": 9.93,
-      "inspected": 70,
-      "skipped": 3
-    },
-    {
-      "framework": "tf",
-      "dataset": "vision",
-      "bug": "val_random_flip",
-      "seed": 0,
-      "expected_check": "val_augmentation",
-      "detected": true,
-      "first_step": 10,
-      "first_split": "val",
-      "warnings": [
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 5,
-          "confidence": 0.75
-        },
         {
           "check": "val_augmentation",
           "code": "random_val_transform",
@@ -589,22 +426,40 @@
           "split": "val",
           "step": 10,
           "confidence": 0.842
-        },
+        }
+      ],
+      "info": [],
+      "final_loss": 1.699440836906433,
+      "training_error": null,
+      "seconds": 9.6,
+      "inspected": 66,
+      "skipped": 7
+    },
+    {
+      "framework": "tf",
+      "dataset": "vision",
+      "bug": "val_random_flip",
+      "seed": 0,
+      "expected_check": "val_augmentation",
+      "detected": true,
+      "first_step": 10,
+      "first_split": "val",
+      "warnings": [
         {
-          "check": "split_overlap",
-          "code": "near_duplicate",
+          "check": "val_augmentation",
+          "code": "random_val_transform",
           "severity": "warning",
-          "split": "train",
-          "step": 47,
-          "confidence": 0.75
+          "split": "val",
+          "step": 10,
+          "confidence": 0.842
         }
       ],
       "info": [],
       "final_loss": 1.7125266790390015,
       "training_error": null,
-      "seconds": 6.55,
-      "inspected": 40,
-      "skipped": 33
+      "seconds": 6.5,
+      "inspected": 41,
+      "skipped": 32
     },
     {
       "framework": "jax",
@@ -617,36 +472,20 @@
       "first_split": "val",
       "warnings": [
         {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 1,
-          "confidence": 0.75
-        },
-        {
           "check": "val_augmentation",
           "code": "random_val_transform",
           "severity": "warning",
           "split": "val",
           "step": 10,
-          "confidence": 0.843
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "train",
-          "step": 47,
-          "confidence": 0.75
+          "confidence": 0.842
         }
       ],
       "info": [],
       "final_loss": 1.6575944662094115,
       "training_error": null,
-      "seconds": 9.29,
-      "inspected": 56,
-      "skipped": 17
+      "seconds": 9.99,
+      "inspected": 55,
+      "skipped": 18
     },
     {
       "framework": "torch",
@@ -659,36 +498,20 @@
       "first_split": "val",
       "warnings": [
         {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 0,
-          "confidence": 0.75
-        },
-        {
           "check": "val_augmentation",
           "code": "random_val_transform",
           "severity": "warning",
           "split": "val",
           "step": 10,
           "confidence": 0.95
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "train",
-          "step": 47,
-          "confidence": 0.75
         }
       ],
       "info": [],
       "final_loss": 1.699440836906433,
       "training_error": null,
-      "seconds": 9.92,
-      "inspected": 67,
-      "skipped": 6
+      "seconds": 11.51,
+      "inspected": 66,
+      "skipped": 7
     },
     {
       "framework": "tf",
@@ -701,36 +524,20 @@
       "first_split": "val",
       "warnings": [
         {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 5,
-          "confidence": 0.75
-        },
-        {
           "check": "val_augmentation",
           "code": "random_val_transform",
           "severity": "warning",
           "split": "val",
           "step": 10,
           "confidence": 0.95
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "train",
-          "step": 48,
-          "confidence": 0.75
         }
       ],
       "info": [],
       "final_loss": 1.7125266790390015,
       "training_error": null,
-      "seconds": 10.7,
-      "inspected": 51,
-      "skipped": 22
+      "seconds": 6.81,
+      "inspected": 41,
+      "skipped": 32
     },
     {
       "framework": "jax",
@@ -743,36 +550,20 @@
       "first_split": "val",
       "warnings": [
         {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 1,
-          "confidence": 0.75
-        },
-        {
           "check": "val_augmentation",
           "code": "random_val_transform",
           "severity": "warning",
           "split": "val",
           "step": 10,
           "confidence": 0.95
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "train",
-          "step": 47,
-          "confidence": 0.75
         }
       ],
       "info": [],
       "final_loss": 1.6575944662094115,
       "training_error": null,
-      "seconds": 12.33,
-      "inspected": 59,
-      "skipped": 14
+      "seconds": 10.16,
+      "inspected": 55,
+      "skipped": 18
     },
     {
       "framework": "torch",
@@ -799,30 +590,14 @@
           "split": "val",
           "step": 2,
           "confidence": 0.95
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 1,
-          "confidence": 0.75
-        },
-        {
-          "check": "val_augmentation",
-          "code": "random_val_transform",
-          "severity": "warning",
-          "split": "val",
-          "step": 19,
-          "confidence": 0.626
         }
       ],
       "info": [],
       "final_loss": 1.6946264266967774,
       "training_error": null,
-      "seconds": 9.87,
-      "inspected": 67,
-      "skipped": 6
+      "seconds": 9.83,
+      "inspected": 65,
+      "skipped": 8
     },
     {
       "framework": "tf",
@@ -847,38 +622,14 @@
           "code": "pixels_not_scaled",
           "severity": "error",
           "split": "val",
-          "step": 3,
+          "step": 2,
           "confidence": 0.95
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 5,
-          "confidence": 0.75
-        },
-        {
-          "check": "val_augmentation",
-          "code": "random_val_transform",
-          "severity": "warning",
-          "split": "val",
-          "step": 14,
-          "confidence": 0.632
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "train",
-          "step": 48,
-          "confidence": 0.75
         }
       ],
       "info": [],
       "final_loss": 1.710610580444336,
       "training_error": null,
-      "seconds": 6.9,
+      "seconds": 7.17,
       "inspected": 38,
       "skipped": 35
     },
@@ -907,30 +658,14 @@
           "split": "val",
           "step": 2,
           "confidence": 0.95
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 1,
-          "confidence": 0.75
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "train",
-          "step": 47,
-          "confidence": 0.75
         }
       ],
       "info": [],
       "final_loss": 1.6538534879684448,
       "training_error": null,
-      "seconds": 11.35,
-      "inspected": 53,
-      "skipped": 20
+      "seconds": 10.4,
+      "inspected": 55,
+      "skipped": 18
     },
     {
       "framework": "torch",
@@ -939,32 +674,16 @@
       "seed": 0,
       "expected_check": "split_drift",
       "detected": true,
-      "first_step": 7,
+      "first_step": 5,
       "first_split": "val",
       "warnings": [
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 1,
-          "confidence": 0.75
-        },
         {
           "check": "split_drift",
           "code": "normalization_differs",
           "severity": "warning",
           "split": "val",
-          "step": 7,
+          "step": 5,
           "confidence": 0.8
-        },
-        {
-          "check": "val_augmentation",
-          "code": "random_val_transform",
-          "severity": "warning",
-          "split": "val",
-          "step": 16,
-          "confidence": 0.629
         }
       ],
       "info": [
@@ -972,9 +691,9 @@
       ],
       "final_loss": 1.699440836906433,
       "training_error": null,
-      "seconds": 10.55,
-      "inspected": 66,
-      "skipped": 7
+      "seconds": 11.37,
+      "inspected": 68,
+      "skipped": 5
     },
     {
       "framework": "tf",
@@ -993,14 +712,6 @@
           "split": "val",
           "step": 5,
           "confidence": 0.8
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 18,
-          "confidence": 0.75
         }
       ],
       "info": [
@@ -1008,9 +719,9 @@
       ],
       "final_loss": 1.7125266790390015,
       "training_error": null,
-      "seconds": 7.14,
-      "inspected": 40,
-      "skipped": 33
+      "seconds": 6.96,
+      "inspected": 42,
+      "skipped": 31
     },
     {
       "framework": "jax",
@@ -1029,22 +740,6 @@
           "split": "val",
           "step": 5,
           "confidence": 0.8
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 5,
-          "confidence": 0.75
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "train",
-          "step": 47,
-          "confidence": 0.75
         }
       ],
       "info": [
@@ -1052,7 +747,7 @@
       ],
       "final_loss": 1.6575944662094115,
       "training_error": null,
-      "seconds": 11.41,
+      "seconds": 10.45,
       "inspected": 57,
       "skipped": 16
     },
@@ -1067,14 +762,6 @@
       "first_split": "train",
       "warnings": [
         {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 1,
-          "confidence": 0.75
-        },
-        {
           "check": "normalization",
           "code": "double_normalization",
           "severity": "warning",
@@ -1089,22 +776,14 @@
           "split": "val",
           "step": 2,
           "confidence": 0.7
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "train",
-          "step": 47,
-          "confidence": 0.75
         }
       ],
       "info": [],
       "final_loss": 1.7063176393508912,
       "training_error": null,
-      "seconds": 10.22,
-      "inspected": 71,
-      "skipped": 2
+      "seconds": 11.16,
+      "inspected": 69,
+      "skipped": 4
     },
     {
       "framework": "tf",
@@ -1131,28 +810,12 @@
           "split": "val",
           "step": 2,
           "confidence": 0.7
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 5,
-          "confidence": 0.75
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "train",
-          "step": 48,
-          "confidence": 0.75
         }
       ],
       "info": [],
       "final_loss": 1.7070392608642577,
       "training_error": null,
-      "seconds": 8.53,
+      "seconds": 6.88,
       "inspected": 45,
       "skipped": 28
     },
@@ -1167,14 +830,6 @@
       "first_split": "train",
       "warnings": [
         {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 1,
-          "confidence": 0.75
-        },
-        {
           "check": "normalization",
           "code": "double_normalization",
           "severity": "warning",
@@ -1189,20 +844,12 @@
           "split": "val",
           "step": 2,
           "confidence": 0.7
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "train",
-          "step": 47,
-          "confidence": 0.75
         }
       ],
       "info": [],
       "final_loss": 1.6589786529541015,
       "training_error": null,
-      "seconds": 11.16,
+      "seconds": 9.58,
       "inspected": 57,
       "skipped": 16
     },
@@ -1223,30 +870,14 @@
           "split": "val",
           "step": 5,
           "confidence": 0.8
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 5,
-          "confidence": 0.75
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "train",
-          "step": 47,
-          "confidence": 0.75
         }
       ],
       "info": [],
       "final_loss": 1.699440836906433,
       "training_error": null,
-      "seconds": 9.87,
-      "inspected": 65,
-      "skipped": 8
+      "seconds": 9.88,
+      "inspected": 68,
+      "skipped": 5
     },
     {
       "framework": "tf",
@@ -1265,22 +896,14 @@
           "split": "val",
           "step": 5,
           "confidence": 0.8
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 14,
-          "confidence": 0.75
         }
       ],
       "info": [],
       "final_loss": 1.7125266790390015,
       "training_error": null,
-      "seconds": 7.33,
-      "inspected": 44,
-      "skipped": 29
+      "seconds": 7.19,
+      "inspected": 43,
+      "skipped": 30
     },
     {
       "framework": "jax",
@@ -1293,36 +916,20 @@
       "first_split": "val",
       "warnings": [
         {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 4,
-          "confidence": 0.75
-        },
-        {
           "check": "split_drift",
           "code": "normalization_differs",
           "severity": "warning",
           "split": "val",
           "step": 5,
           "confidence": 0.8
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "train",
-          "step": 47,
-          "confidence": 0.75
         }
       ],
       "info": [],
       "final_loss": 1.6575944662094115,
       "training_error": null,
-      "seconds": 9.13,
-      "inspected": 52,
-      "skipped": 21
+      "seconds": 9.78,
+      "inspected": 55,
+      "skipped": 18
     },
     {
       "framework": "torch",
@@ -1347,32 +954,16 @@
           "code": "spatial_as_channels",
           "severity": "error",
           "split": "val",
-          "step": 0,
+          "step": 9,
           "confidence": 0.9
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 5,
-          "confidence": 0.75
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "train",
-          "step": 47,
-          "confidence": 0.75
         }
       ],
       "info": [],
       "final_loss": 1.8154810428619386,
       "training_error": null,
-      "seconds": 11.83,
-      "inspected": 65,
-      "skipped": 8
+      "seconds": 12.04,
+      "inspected": 50,
+      "skipped": 23
     },
     {
       "framework": "tf",
@@ -1399,30 +990,14 @@
           "split": "val",
           "step": 0,
           "confidence": 0.9
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 5,
-          "confidence": 0.75
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "train",
-          "step": 47,
-          "confidence": 0.75
         }
       ],
       "info": [],
       "final_loss": 1.6833248853683471,
       "training_error": null,
-      "seconds": 6.98,
-      "inspected": 44,
-      "skipped": 29
+      "seconds": 6.76,
+      "inspected": 43,
+      "skipped": 30
     },
     {
       "framework": "jax",
@@ -1447,32 +1022,16 @@
           "code": "spatial_as_channels",
           "severity": "error",
           "split": "val",
-          "step": 0,
+          "step": 10,
           "confidence": 0.9
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 1,
-          "confidence": 0.75
-        },
-        {
-          "check": "val_augmentation",
-          "code": "random_val_transform",
-          "severity": "warning",
-          "split": "val",
-          "step": 15,
-          "confidence": 0.668
         }
       ],
       "info": [],
       "final_loss": 1.6795308589935303,
       "training_error": null,
-      "seconds": 10.41,
-      "inspected": 54,
-      "skipped": 19
+      "seconds": 11.92,
+      "inspected": 49,
+      "skipped": 24
     },
     {
       "framework": "torch",
@@ -1485,36 +1044,12 @@
       "first_split": "train",
       "warnings": [
         {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 1,
-          "confidence": 0.75
-        },
-        {
           "check": "labels",
           "code": "unshuffled",
           "severity": "warning",
           "split": "train",
           "step": 4,
           "confidence": 0.85
-        },
-        {
-          "check": "val_augmentation",
-          "code": "random_val_transform",
-          "severity": "warning",
-          "split": "val",
-          "step": 19,
-          "confidence": 0.626
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "train",
-          "step": 47,
-          "confidence": 0.75
         }
       ],
       "info": [
@@ -1522,9 +1057,9 @@
       ],
       "final_loss": 2.6286848545074464,
       "training_error": null,
-      "seconds": 10.39,
-      "inspected": 69,
-      "skipped": 4
+      "seconds": 8.42,
+      "inspected": 68,
+      "skipped": 5
     },
     {
       "framework": "tf",
@@ -1543,14 +1078,6 @@
           "split": "train",
           "step": 4,
           "confidence": 0.85
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 11,
-          "confidence": 0.75
         },
         {
           "check": "split_drift",
@@ -1566,9 +1093,9 @@
       ],
       "final_loss": 2.710096836090088,
       "training_error": null,
-      "seconds": 6.48,
-      "inspected": 40,
-      "skipped": 33
+      "seconds": 6.39,
+      "inspected": 41,
+      "skipped": 32
     },
     {
       "framework": "jax",
@@ -1581,28 +1108,12 @@
       "first_split": "train",
       "warnings": [
         {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 1,
-          "confidence": 0.75
-        },
-        {
           "check": "labels",
           "code": "unshuffled",
           "severity": "warning",
           "split": "train",
           "step": 4,
           "confidence": 0.85
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "train",
-          "step": 47,
-          "confidence": 0.75
         }
       ],
       "info": [
@@ -1610,9 +1121,9 @@
       ],
       "final_loss": 2.8772745609283445,
       "training_error": null,
-      "seconds": 10.72,
-      "inspected": 54,
-      "skipped": 19
+      "seconds": 9.52,
+      "inspected": 55,
+      "skipped": 18
     },
     {
       "framework": "torch",
@@ -1631,30 +1142,14 @@
           "split": "train",
           "step": 0,
           "confidence": 1.0
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 1,
-          "confidence": 0.75
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "train",
-          "step": 47,
-          "confidence": 0.75
         }
       ],
       "info": [],
       "final_loss": 1.7283751249313355,
       "training_error": null,
-      "seconds": 10.73,
-      "inspected": 70,
-      "skipped": 3
+      "seconds": 9.73,
+      "inspected": 67,
+      "skipped": 6
     },
     {
       "framework": "tf",
@@ -1673,30 +1168,14 @@
           "split": "train",
           "step": 0,
           "confidence": 1.0
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 1,
-          "confidence": 0.75
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "train",
-          "step": 48,
-          "confidence": 0.75
         }
       ],
       "info": [],
       "final_loss": 1.7503700256347656,
       "training_error": null,
-      "seconds": 8.18,
-      "inspected": 46,
-      "skipped": 27
+      "seconds": 6.66,
+      "inspected": 41,
+      "skipped": 32
     },
     {
       "framework": "jax",
@@ -1715,30 +1194,14 @@
           "split": "train",
           "step": 0,
           "confidence": 1.0
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 1,
-          "confidence": 0.75
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "train",
-          "step": 47,
-          "confidence": 0.75
         }
       ],
       "info": [],
       "final_loss": 1.6935375452041626,
       "training_error": null,
-      "seconds": 11.47,
-      "inspected": 57,
-      "skipped": 16
+      "seconds": 10.74,
+      "inspected": 55,
+      "skipped": 18
     },
     {
       "framework": "torch",
@@ -1757,30 +1220,14 @@
           "split": "train",
           "step": 2,
           "confidence": 1.0
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 5,
-          "confidence": 0.75
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "train",
-          "step": 47,
-          "confidence": 0.75
         }
       ],
       "info": [],
       "final_loss": NaN,
       "training_error": null,
-      "seconds": 10.77,
-      "inspected": 67,
-      "skipped": 6
+      "seconds": 11.28,
+      "inspected": 68,
+      "skipped": 5
     },
     {
       "framework": "tf",
@@ -1799,22 +1246,14 @@
           "split": "train",
           "step": 0,
           "confidence": 1.0
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 18,
-          "confidence": 0.75
         }
       ],
       "info": [],
       "final_loss": NaN,
       "training_error": null,
-      "seconds": 7.32,
-      "inspected": 43,
-      "skipped": 30
+      "seconds": 7.75,
+      "inspected": 44,
+      "skipped": 29
     },
     {
       "framework": "jax",
@@ -1833,22 +1272,14 @@
           "split": "train",
           "step": 0,
           "confidence": 1.0
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 15,
-          "confidence": 0.75
         }
       ],
       "info": [],
       "final_loss": NaN,
       "training_error": null,
-      "seconds": 9.71,
-      "inspected": 55,
-      "skipped": 18
+      "seconds": 10.39,
+      "inspected": 57,
+      "skipped": 16
     },
     {
       "framework": "torch",
@@ -1859,30 +1290,13 @@
       "detected": null,
       "first_step": null,
       "first_split": null,
-      "warnings": [
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 1,
-          "confidence": 0.75
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "train",
-          "step": 47,
-          "confidence": 0.75
-        }
-      ],
+      "warnings": [],
       "info": [],
       "final_loss": 1.699440836906433,
       "training_error": null,
-      "seconds": 11.81,
-      "inspected": 69,
-      "skipped": 4
+      "seconds": 11.14,
+      "inspected": 68,
+      "skipped": 5
     },
     {
       "framework": "tf",
@@ -1893,30 +1307,13 @@
       "detected": null,
       "first_step": null,
       "first_split": null,
-      "warnings": [
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 5,
-          "confidence": 0.75
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "train",
-          "step": 48,
-          "confidence": 0.75
-        }
-      ],
+      "warnings": [],
       "info": [],
       "final_loss": 1.7125266790390015,
       "training_error": null,
-      "seconds": 8.45,
-      "inspected": 45,
-      "skipped": 28
+      "seconds": 7.94,
+      "inspected": 44,
+      "skipped": 29
     },
     {
       "framework": "jax",
@@ -1927,30 +1324,13 @@
       "detected": null,
       "first_step": null,
       "first_split": null,
-      "warnings": [
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 5,
-          "confidence": 0.75
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "train",
-          "step": 47,
-          "confidence": 0.75
-        }
-      ],
+      "warnings": [],
       "info": [],
       "final_loss": 1.6575944662094115,
       "training_error": null,
-      "seconds": 10.85,
-      "inspected": 54,
-      "skipped": 19
+      "seconds": 9.62,
+      "inspected": 58,
+      "skipped": 15
     },
     {
       "framework": "torch",
@@ -1961,38 +1341,13 @@
       "detected": null,
       "first_step": null,
       "first_split": null,
-      "warnings": [
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 1,
-          "confidence": 0.75
-        },
-        {
-          "check": "val_augmentation",
-          "code": "random_val_transform",
-          "severity": "warning",
-          "split": "val",
-          "step": 18,
-          "confidence": 0.628
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "train",
-          "step": 47,
-          "confidence": 0.75
-        }
-      ],
+      "warnings": [],
       "info": [],
       "final_loss": 1.7226611137390138,
       "training_error": null,
-      "seconds": 11.27,
-      "inspected": 68,
-      "skipped": 5
+      "seconds": 10.17,
+      "inspected": 66,
+      "skipped": 7
     },
     {
       "framework": "tf",
@@ -2007,9 +1362,9 @@
       "info": [],
       "final_loss": 1.7419459104537964,
       "training_error": null,
-      "seconds": 8.68,
-      "inspected": 52,
-      "skipped": 21
+      "seconds": 7.71,
+      "inspected": 42,
+      "skipped": 31
     },
     {
       "framework": "jax",
@@ -2020,30 +1375,13 @@
       "detected": null,
       "first_step": null,
       "first_split": null,
-      "warnings": [
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 4,
-          "confidence": 0.75
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "train",
-          "step": 47,
-          "confidence": 0.75
-        }
-      ],
+      "warnings": [],
       "info": [],
       "final_loss": 1.6853846788406373,
       "training_error": null,
-      "seconds": 11.7,
-      "inspected": 51,
-      "skipped": 22
+      "seconds": 9.11,
+      "inspected": 52,
+      "skipped": 21
     },
     {
       "framework": "torch",
@@ -2054,28 +1392,11 @@
       "detected": null,
       "first_step": null,
       "first_split": null,
-      "warnings": [
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 1,
-          "confidence": 0.75
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "train",
-          "step": 10,
-          "confidence": 0.75
-        }
-      ],
+      "warnings": [],
       "info": [],
       "final_loss": 1.6036032915115357,
       "training_error": null,
-      "seconds": 2.19,
+      "seconds": 1.75,
       "inspected": 24,
       "skipped": 0
     },
@@ -2092,9 +1413,9 @@
       "info": [],
       "final_loss": 1.5081552267074585,
       "training_error": null,
-      "seconds": 4.33,
-      "inspected": 22,
-      "skipped": 2
+      "seconds": 3.52,
+      "inspected": 20,
+      "skipped": 4
     },
     {
       "framework": "jax",
@@ -2105,28 +1426,11 @@
       "detected": null,
       "first_step": null,
       "first_split": null,
-      "warnings": [
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 1,
-          "confidence": 0.75
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "train",
-          "step": 10,
-          "confidence": 0.75
-        }
-      ],
+      "warnings": [],
       "info": [],
       "final_loss": 1.601918625831604,
       "training_error": null,
-      "seconds": 4.43,
+      "seconds": 3.89,
       "inspected": 24,
       "skipped": 0
     },
@@ -2139,30 +1443,13 @@
       "detected": null,
       "first_step": null,
       "first_split": null,
-      "warnings": [
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 5,
-          "confidence": 0.75
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "train",
-          "step": 47,
-          "confidence": 0.75
-        }
-      ],
+      "warnings": [],
       "info": [],
       "final_loss": 1.8608630180358887,
       "training_error": null,
-      "seconds": 10.34,
-      "inspected": 63,
-      "skipped": 10
+      "seconds": 10.05,
+      "inspected": 67,
+      "skipped": 6
     },
     {
       "framework": "tf",
@@ -2173,22 +1460,13 @@
       "detected": null,
       "first_step": null,
       "first_split": null,
-      "warnings": [
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 11,
-          "confidence": 0.75
-        }
-      ],
+      "warnings": [],
       "info": [],
       "final_loss": 1.8352152585983277,
       "training_error": null,
-      "seconds": 7.08,
-      "inspected": 47,
-      "skipped": 26
+      "seconds": 8.36,
+      "inspected": 46,
+      "skipped": 27
     },
     {
       "framework": "jax",
@@ -2199,30 +1477,13 @@
       "detected": null,
       "first_step": null,
       "first_split": null,
-      "warnings": [
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 4,
-          "confidence": 0.75
-        },
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "train",
-          "step": 47,
-          "confidence": 0.75
-        }
-      ],
+      "warnings": [],
       "info": [],
       "final_loss": 1.8451855182647705,
       "training_error": null,
-      "seconds": 9.31,
-      "inspected": 56,
-      "skipped": 17
+      "seconds": 10.89,
+      "inspected": 59,
+      "skipped": 14
     },
     {
       "framework": "torch",
@@ -2254,9 +1515,9 @@
       "info": [],
       "final_loss": 1.3951391935348512,
       "training_error": null,
-      "seconds": 10.85,
-      "inspected": 71,
-      "skipped": 2
+      "seconds": 13.26,
+      "inspected": 63,
+      "skipped": 10
     },
     {
       "framework": "tf",
@@ -2288,9 +1549,9 @@
       "info": [],
       "final_loss": 1.423816180229187,
       "training_error": null,
-      "seconds": 12.13,
-      "inspected": 62,
-      "skipped": 11
+      "seconds": 10.57,
+      "inspected": 67,
+      "skipped": 6
     },
     {
       "framework": "jax",
@@ -2315,14 +1576,14 @@
           "code": "labels_unlearnable",
           "severity": "warning",
           "split": "train",
-          "step": 38,
-          "confidence": 0.455
+          "step": 41,
+          "confidence": 0.393
         }
       ],
       "info": [],
       "final_loss": 1.398684549331665,
       "training_error": null,
-      "seconds": 8.66,
+      "seconds": 9.43,
       "inspected": 73,
       "skipped": 0
     },
@@ -2348,7 +1609,7 @@
       "info": [],
       "final_loss": 1.373642897605896,
       "training_error": null,
-      "seconds": 9.57,
+      "seconds": 11.82,
       "inspected": 71,
       "skipped": 2
     },
@@ -2374,9 +1635,9 @@
       "info": [],
       "final_loss": 0.9946895599365234,
       "training_error": null,
-      "seconds": 9.25,
-      "inspected": 73,
-      "skipped": 0
+      "seconds": 12.12,
+      "inspected": 62,
+      "skipped": 11
     },
     {
       "framework": "jax",
@@ -2385,7 +1646,7 @@
       "seed": 0,
       "expected_check": "label_learnability",
       "detected": true,
-      "first_step": 35,
+      "first_step": 37,
       "first_split": "train",
       "warnings": [
         {
@@ -2393,53 +1654,19 @@
           "code": "labels_unlearnable",
           "severity": "warning",
           "split": "train",
-          "step": 35,
-          "confidence": 0.529
+          "step": 37,
+          "confidence": 0.545
         }
       ],
       "info": [],
       "final_loss": 1.3131885051727294,
       "training_error": null,
-      "seconds": 8.02,
-      "inspected": 73,
-      "skipped": 0
+      "seconds": 10.94,
+      "inspected": 68,
+      "skipped": 5
     },
     {
       "framework": "torch",
-      "dataset": "text",
-      "bug": "train_val_overlap_exact",
-      "seed": 0,
-      "expected_check": "split_overlap",
-      "detected": true,
-      "first_step": 47,
-      "first_split": "train",
-      "warnings": [
-        {
-          "check": "split_overlap",
-          "code": "exact_overlap",
-          "severity": "error",
-          "split": "val",
-          "step": 0,
-          "confidence": 0.95
-        },
-        {
-          "check": "split_overlap",
-          "code": "exact_overlap",
-          "severity": "error",
-          "split": "train",
-          "step": 47,
-          "confidence": 0.95
-        }
-      ],
-      "info": [],
-      "final_loss": 1.0426101565361023,
-      "training_error": null,
-      "seconds": 11.81,
-      "inspected": 63,
-      "skipped": 10
-    },
-    {
-      "framework": "tf",
       "dataset": "text",
       "bug": "train_val_overlap_exact",
       "seed": 0,
@@ -2458,75 +1685,101 @@
         }
       ],
       "info": [],
-      "final_loss": 0.13851576000452043,
-      "training_error": null,
-      "seconds": 8.88,
-      "inspected": 70,
-      "skipped": 3
-    },
-    {
-      "framework": "jax",
-      "dataset": "text",
-      "bug": "train_val_overlap_exact",
-      "seed": 0,
-      "expected_check": "split_overlap",
-      "detected": true,
-      "first_step": 47,
-      "first_split": "train",
-      "warnings": [
-        {
-          "check": "split_overlap",
-          "code": "exact_overlap",
-          "severity": "error",
-          "split": "val",
-          "step": 0,
-          "confidence": 0.95
-        },
-        {
-          "check": "split_overlap",
-          "code": "exact_overlap",
-          "severity": "error",
-          "split": "train",
-          "step": 47,
-          "confidence": 0.95
-        }
-      ],
-      "info": [],
-      "final_loss": 0.34750436544418334,
-      "training_error": null,
-      "seconds": 8.23,
-      "inspected": 73,
-      "skipped": 0
-    },
-    {
-      "framework": "torch",
-      "dataset": "text",
-      "bug": "train_val_overlap_near",
-      "seed": 0,
-      "expected_check": "split_overlap",
-      "detected": true,
-      "first_step": 10,
-      "first_split": "val",
-      "warnings": [
-        {
-          "check": "split_overlap",
-          "code": "near_duplicate",
-          "severity": "warning",
-          "split": "val",
-          "step": 10,
-          "confidence": 0.75
-        }
-      ],
-      "info": [],
       "final_loss": 1.0426101565361023,
       "training_error": null,
-      "seconds": 13.94,
+      "seconds": 12.94,
       "inspected": 60,
       "skipped": 13
     },
     {
       "framework": "tf",
       "dataset": "text",
+      "bug": "train_val_overlap_exact",
+      "seed": 0,
+      "expected_check": "split_overlap",
+      "detected": true,
+      "first_step": 10,
+      "first_split": "val",
+      "warnings": [
+        {
+          "check": "split_overlap",
+          "code": "exact_overlap",
+          "severity": "error",
+          "split": "val",
+          "step": 10,
+          "confidence": 0.95
+        }
+      ],
+      "info": [],
+      "final_loss": 0.13851576000452043,
+      "training_error": null,
+      "seconds": 10.99,
+      "inspected": 66,
+      "skipped": 7
+    },
+    {
+      "framework": "jax",
+      "dataset": "text",
+      "bug": "train_val_overlap_exact",
+      "seed": 0,
+      "expected_check": "split_overlap",
+      "detected": true,
+      "first_step": 10,
+      "first_split": "val",
+      "warnings": [
+        {
+          "check": "split_overlap",
+          "code": "exact_overlap",
+          "severity": "error",
+          "split": "val",
+          "step": 10,
+          "confidence": 0.95
+        }
+      ],
+      "info": [],
+      "final_loss": 0.34750436544418334,
+      "training_error": null,
+      "seconds": 12.02,
+      "inspected": 68,
+      "skipped": 5
+    },
+    {
+      "framework": "torch",
+      "dataset": "text",
+      "bug": "train_val_overlap_near",
+      "seed": 0,
+      "expected_check": "split_overlap",
+      "detected": true,
+      "first_step": 47,
+      "first_split": "train",
+      "warnings": [
+        {
+          "check": "split_overlap",
+          "code": "near_duplicate",
+          "severity": "warning",
+          "split": "val",
+          "step": 0,
+          "confidence": 0.75
+        },
+        {
+          "check": "split_overlap",
+          "code": "near_duplicate",
+          "severity": "warning",
+          "split": "train",
+          "step": 47,
+          "confidence": 0.75
+        }
+      ],
+      "info": [],
+      "final_loss": 1.0426101565361023,
+      "training_error": null,
+      "seconds": 11.38,
+      "inspected": 67,
+      "skipped": 6
+    },
+    {
+      "framework": "tf",
+      "dataset": "text",
       "bug": "train_val_overlap_near",
       "seed": 0,
       "expected_check": "split_overlap",
@@ -2546,9 +1799,9 @@
       "info": [],
       "final_loss": 0.13851576000452043,
       "training_error": null,
-      "seconds": 11.8,
-      "inspected": 61,
-      "skipped": 12
+      "seconds": 9.89,
+      "inspected": 70,
+      "skipped": 3
     },
     {
       "framework": "jax",
@@ -2580,9 +1833,9 @@
       "info": [],
       "final_loss": 0.34750436544418334,
       "training_error": null,
-      "seconds": 8.04,
-      "inspected": 73,
-      "skipped": 0
+      "seconds": 9.93,
+      "inspected": 70,
+      "skipped": 3
     },
     {
       "framework": "torch",
@@ -2608,9 +1861,9 @@
       ],
       "final_loss": 1.531731629371643,
       "training_error": null,
-      "seconds": 13.42,
-      "inspected": 65,
-      "skipped": 8
+      "seconds": 14.21,
+      "inspected": 68,
+      "skipped": 5
     },
     {
       "framework": "tf",
@@ -2636,9 +1889,9 @@
       ],
       "final_loss": 2.06252384185791,
       "training_error": null,
-      "seconds": 9.88,
-      "inspected": 68,
-      "skipped": 5
+      "seconds": 10.26,
+      "inspected": 66,
+      "skipped": 7
     },
     {
       "framework": "jax",
@@ -2664,9 +1917,9 @@
       ],
       "final_loss": 1.682706069946289,
       "training_error": null,
-      "seconds": 8.34,
-      "inspected": 70,
-      "skipped": 3
+      "seconds": 8.67,
+      "inspected": 73,
+      "skipped": 0
     },
     {
       "framework": "torch",
@@ -2690,9 +1943,9 @@
       "info": [],
       "final_loss": 1.0550113558769225,
       "training_error": null,
-      "seconds": 10.56,
-      "inspected": 66,
-      "skipped": 7
+      "seconds": 11.68,
+      "inspected": 50,
+      "skipped": 23
     },
     {
       "framework": "tf",
@@ -2716,9 +1969,9 @@
       "info": [],
       "final_loss": 0.1555174969136715,
       "training_error": null,
-      "seconds": 8.78,
-      "inspected": 69,
-      "skipped": 4
+      "seconds": 10.2,
+      "inspected": 65,
+      "skipped": 8
     },
     {
       "framework": "jax",
@@ -2742,9 +1995,9 @@
       "info": [],
       "final_loss": 0.36502642929553986,
       "training_error": null,
-      "seconds": 8.31,
-      "inspected": 70,
-      "skipped": 3
+      "seconds": 8.19,
+      "inspected": 73,
+      "skipped": 0
     },
     {
       "framework": "torch",
@@ -2769,16 +2022,16 @@
           "code": "id_out_of_range",
           "severity": "error",
           "split": "val",
-          "step": 10,
+          "step": 0,
           "confidence": 1.0
         }
       ],
       "info": [],
       "final_loss": 1.0259084463119508,
       "training_error": null,
-      "seconds": 11.06,
-      "inspected": 51,
-      "skipped": 22
+      "seconds": 11.36,
+      "inspected": 62,
+      "skipped": 11
     },
     {
       "framework": "tf",
@@ -2810,9 +2063,9 @@
       "info": [],
       "final_loss": 0.17039997652173042,
       "training_error": null,
-      "seconds": 8.62,
-      "inspected": 67,
-      "skipped": 6
+      "seconds": 8.65,
+      "inspected": 70,
+      "skipped": 3
     },
     {
       "framework": "jax",
@@ -2844,9 +2097,9 @@
       "info": [],
       "final_loss": 0.38471838235855105,
       "training_error": null,
-      "seconds": 7.71,
-      "inspected": 71,
-      "skipped": 2
+      "seconds": 7.88,
+      "inspected": 73,
+      "skipped": 0
     },
     {
       "framework": "torch",
@@ -2878,9 +2131,9 @@
       "info": [],
       "final_loss": 1.0426101565361023,
       "training_error": null,
-      "seconds": 11.45,
-      "inspected": 62,
-      "skipped": 11
+      "seconds": 10.88,
+      "inspected": 68,
+      "skipped": 5
     },
     {
       "framework": "tf",
@@ -2912,9 +2165,9 @@
       "info": [],
       "final_loss": 0.13851576000452043,
       "training_error": null,
-      "seconds": 11.94,
-      "inspected": 62,
-      "skipped": 11
+      "seconds": 10.67,
+      "inspected": 65,
+      "skipped": 8
     },
     {
       "framework": "jax",
@@ -2946,7 +2199,7 @@
       "info": [],
       "final_loss": 0.34750436544418334,
       "training_error": null,
-      "seconds": 8.58,
+      "seconds": 8.28,
       "inspected": 73,
       "skipped": 0
     },
@@ -2980,9 +2233,9 @@
       "info": [],
       "final_loss": 1.3895938634872436,
       "training_error": null,
-      "seconds": 11.49,
-      "inspected": 65,
-      "skipped": 8
+      "seconds": 10.94,
+      "inspected": 69,
+      "skipped": 4
     },
     {
       "framework": "tf",
@@ -3014,9 +2267,9 @@
       "info": [],
       "final_loss": 1.403542160987854,
       "training_error": null,
-      "seconds": 9.12,
-      "inspected": 67,
-      "skipped": 6
+      "seconds": 9.55,
+      "inspected": 68,
+      "skipped": 5
     },
     {
       "framework": "jax",
@@ -3048,7 +2301,7 @@
       "info": [],
       "final_loss": 1.401673173904419,
       "training_error": null,
-      "seconds": 8.15,
+      "seconds": 8.39,
       "inspected": 73,
       "skipped": 0
     },
@@ -3082,9 +2335,9 @@
       "info": [],
       "final_loss": 1.0991256475448608,
       "training_error": null,
-      "seconds": 12.83,
-      "inspected": 65,
-      "skipped": 8
+      "seconds": 12.05,
+      "inspected": 62,
+      "skipped": 11
     },
     {
       "framework": "tf",
@@ -3116,9 +2369,9 @@
       "info": [],
       "final_loss": 0.8782566905021667,
       "training_error": null,
-      "seconds": 9.78,
-      "inspected": 66,
-      "skipped": 7
+      "seconds": 12.76,
+      "inspected": 64,
+      "skipped": 9
     },
     {
       "framework": "jax",
@@ -3150,9 +2403,9 @@
       "info": [],
       "final_loss": 0.5132546067237854,
       "training_error": null,
-      "seconds": 9.25,
-      "inspected": 69,
-      "skipped": 4
+      "seconds": 7.74,
+      "inspected": 73,
+      "skipped": 0
     },
     {
       "framework": "torch",
@@ -3184,9 +2437,9 @@
       "info": [],
       "final_loss": 1.0423977255821228,
       "training_error": null,
-      "seconds": 11.41,
-      "inspected": 64,
-      "skipped": 9
+      "seconds": 10.67,
+      "inspected": 66,
+      "skipped": 7
     },
     {
       "framework": "tf",
@@ -3218,9 +2471,9 @@
       "info": [],
       "final_loss": 0.16533789038658142,
       "training_error": null,
-      "seconds": 8.79,
-      "inspected": 69,
-      "skipped": 4
+      "seconds": 9.46,
+      "inspected": 67,
+      "skipped": 6
     },
     {
       "framework": "jax",
@@ -3252,9 +2505,9 @@
       "info": [],
       "final_loss": 0.3506756067276001,
       "training_error": null,
-      "seconds": 8.66,
-      "inspected": 66,
-      "skipped": 7
+      "seconds": 8.38,
+      "inspected": 73,
+      "skipped": 0
     },
     {
       "framework": "torch",
@@ -3269,9 +2522,9 @@
       "info": [],
       "final_loss": 1.0426101565361023,
       "training_error": null,
-      "seconds": 11.57,
-      "inspected": 48,
-      "skipped": 25
+      "seconds": 10.63,
+      "inspected": 69,
+      "skipped": 4
     },
     {
       "framework": "tf",
@@ -3286,9 +2539,9 @@
       "info": [],
       "final_loss": 0.13851576000452043,
       "training_error": null,
-      "seconds": 9.94,
-      "inspected": 68,
-      "skipped": 5
+      "seconds": 9.99,
+      "inspected": 69,
+      "skipped": 4
     },
     {
       "framework": "jax",
@@ -3303,9 +2556,9 @@
       "info": [],
       "final_loss": 0.34750436544418334,
       "training_error": null,
-      "seconds": 9.29,
-      "inspected": 72,
-      "skipped": 1
+      "seconds": 8.19,
+      "inspected": 73,
+      "skipped": 0
     },
     {
       "framework": "torch",
@@ -3320,9 +2573,9 @@
       "info": [],
       "final_loss": 1.1117355346679687,
       "training_error": null,
-      "seconds": 12.26,
-      "inspected": 66,
-      "skipped": 7
+      "seconds": 11.6,
+      "inspected": 64,
+      "skipped": 9
     },
     {
       "framework": "tf",
@@ -3337,9 +2590,9 @@
       "info": [],
       "final_loss": 0.2077021911740303,
       "training_error": null,
-      "seconds": 8.72,
-      "inspected": 68,
-      "skipped": 5
+      "seconds": 9.39,
+      "inspected": 69,
+      "skipped": 4
     },
     {
       "framework": "jax",
@@ -3354,9 +2607,9 @@
       "info": [],
       "final_loss": 0.39561737775802613,
       "training_error": null,
-      "seconds": 8.14,
-      "inspected": 70,
-      "skipped": 3
+      "seconds": 10.42,
+      "inspected": 69,
+      "skipped": 4
     },
     {
       "framework": "torch",
@@ -3371,9 +2624,9 @@
       "info": [],
       "final_loss": 1.2043664693832397,
       "training_error": null,
-      "seconds": 6.16,
-      "inspected": 52,
-      "skipped": 4
+      "seconds": 8.89,
+      "inspected": 46,
+      "skipped": 10
     },
     {
       "framework": "tf",
@@ -3388,9 +2641,9 @@
       "info": [],
       "final_loss": 0.22338372468948364,
       "training_error": null,
-      "seconds": 7.69,
-      "inspected": 51,
-      "skipped": 5
+      "seconds": 9.44,
+      "inspected": 41,
+      "skipped": 15
     },
     {
       "framework": "jax",
@@ -3405,9 +2658,9 @@
       "info": [],
       "final_loss": 0.7092841148376465,
       "training_error": null,
-      "seconds": 5.9,
-      "inspected": 54,
-      "skipped": 2
+      "seconds": 6.17,
+      "inspected": 53,
+      "skipped": 3
     },
     {
       "framework": "torch",
@@ -3439,7 +2692,7 @@
       "info": [],
       "final_loss": 1.6131479740142822,
       "training_error": null,
-      "seconds": 0.38,
+      "seconds": 0.55,
       "inspected": 73,
       "skipped": 0
     },
@@ -3473,9 +2726,9 @@
       "info": [],
       "final_loss": 1.6094082355499268,
       "training_error": null,
-      "seconds": 0.93,
-      "inspected": 66,
-      "skipped": 7
+      "seconds": 1.15,
+      "inspected": 63,
+      "skipped": 10
     },
     {
       "framework": "jax",
@@ -3501,15 +2754,15 @@
           "severity": "warning",
           "split": "train",
           "step": 31,
-          "confidence": 0.485
+          "confidence": 0.473
         }
       ],
       "info": [],
       "final_loss": 1.6133107185363769,
       "training_error": null,
-      "seconds": 0.74,
-      "inspected": 71,
-      "skipped": 2
+      "seconds": 1.04,
+      "inspected": 72,
+      "skipped": 1
     },
     {
       "framework": "torch",
@@ -3533,7 +2786,7 @@
       "info": [],
       "final_loss": 1.6028393745422362,
       "training_error": null,
-      "seconds": 0.32,
+      "seconds": 0.35,
       "inspected": 73,
       "skipped": 0
     },
@@ -3544,7 +2797,7 @@
       "seed": 0,
       "expected_check": "label_learnability",
       "detected": true,
-      "first_step": 35,
+      "first_step": 36,
       "first_split": "train",
       "warnings": [
         {
@@ -3552,14 +2805,14 @@
           "code": "labels_unlearnable",
           "severity": "warning",
           "split": "train",
-          "step": 35,
-          "confidence": 0.525
+          "step": 36,
+          "confidence": 0.568
         }
       ],
       "info": [],
       "final_loss": 1.6051488876342774,
       "training_error": null,
-      "seconds": 0.89,
+      "seconds": 1.15,
       "inspected": 62,
       "skipped": 11
     },
@@ -3579,15 +2832,15 @@
           "severity": "warning",
           "split": "train",
           "step": 31,
-          "confidence": 0.533
+          "confidence": 0.459
         }
       ],
       "info": [],
       "final_loss": 1.6066721200942993,
       "training_error": null,
-      "seconds": 0.68,
-      "inspected": 71,
-      "skipped": 2
+      "seconds": 0.76,
+      "inspected": 73,
+      "skipped": 0
     },
     {
       "framework": "torch",
@@ -3619,7 +2872,7 @@
       "info": [],
       "final_loss": 0.05262965932488441,
       "training_error": null,
-      "seconds": 0.31,
+      "seconds": 0.39,
       "inspected": 73,
       "skipped": 0
     },
@@ -3653,9 +2906,9 @@
       "info": [],
       "final_loss": 0.05933136641979218,
       "training_error": null,
-      "seconds": 0.9,
-      "inspected": 65,
-      "skipped": 8
+      "seconds": 1.0,
+      "inspected": 62,
+      "skipped": 11
     },
     {
       "framework": "jax",
@@ -3687,9 +2940,9 @@
       "info": [],
       "final_loss": 0.057274700701236726,
       "training_error": null,
-      "seconds": 0.68,
-      "inspected": 71,
-      "skipped": 2
+      "seconds": 0.74,
+      "inspected": 69,
+      "skipped": 4
     },
     {
       "framework": "torch",
@@ -3704,7 +2957,7 @@
       "info": [],
       "final_loss": 0.05262965932488441,
       "training_error": null,
-      "seconds": 0.3,
+      "seconds": 0.33,
       "inspected": 73,
       "skipped": 0
     },
@@ -3721,82 +2974,82 @@
       "info": [],
       "final_loss": 0.05933136641979218,
       "training_error": null,
-      "seconds": 0.9,
+      "seconds": 0.97,
+      "inspected": 64,
+      "skipped": 9
+    },
+    {
+      "framework": "jax",
+      "dataset": "tabular",
+      "bug": "train_val_overlap_near",
+      "seed": 0,
+      "expected_check": "split_overlap",
+      "detected": false,
+      "first_step": null,
+      "first_split": null,
+      "warnings": [],
+      "info": [],
+      "final_loss": 0.057274700701236726,
+      "training_error": null,
+      "seconds": 0.75,
+      "inspected": 71,
+      "skipped": 2
+    },
+    {
+      "framework": "torch",
+      "dataset": "tabular",
+      "bug": "val_unnormalized",
+      "seed": 0,
+      "expected_check": "split_drift",
+      "detected": true,
+      "first_step": 5,
+      "first_split": "val",
+      "warnings": [
+        {
+          "check": "split_drift",
+          "code": "value_range",
+          "severity": "error",
+          "split": "val",
+          "step": 5,
+          "confidence": 0.95
+        }
+      ],
+      "info": [],
+      "final_loss": 0.05262965932488441,
+      "training_error": null,
+      "seconds": 0.34,
+      "inspected": 73,
+      "skipped": 0
+    },
+    {
+      "framework": "tf",
+      "dataset": "tabular",
+      "bug": "val_unnormalized",
+      "seed": 0,
+      "expected_check": "split_drift",
+      "detected": true,
+      "first_step": 5,
+      "first_split": "val",
+      "warnings": [
+        {
+          "check": "split_drift",
+          "code": "value_range",
+          "severity": "error",
+          "split": "val",
+          "step": 5,
+          "confidence": 0.95
+        }
+      ],
+      "info": [],
+      "final_loss": 0.05933136641979218,
+      "training_error": null,
+      "seconds": 0.93,
       "inspected": 63,
       "skipped": 10
     },
     {
       "framework": "jax",
       "dataset": "tabular",
-      "bug": "train_val_overlap_near",
-      "seed": 0,
-      "expected_check": "split_overlap",
-      "detected": false,
-      "first_step": null,
-      "first_split": null,
-      "warnings": [],
-      "info": [],
-      "final_loss": 0.057274700701236726,
-      "training_error": null,
-      "seconds": 0.68,
-      "inspected": 65,
-      "skipped": 8
-    },
-    {
-      "framework": "torch",
-      "dataset": "tabular",
-      "bug": "val_unnormalized",
-      "seed": 0,
-      "expected_check": "split_drift",
-      "detected": true,
-      "first_step": 5,
-      "first_split": "val",
-      "warnings": [
-        {
-          "check": "split_drift",
-          "code": "value_range",
-          "severity": "error",
-          "split": "val",
-          "step": 5,
-          "confidence": 0.95
-        }
-      ],
-      "info": [],
-      "final_loss": 0.05262965932488441,
-      "training_error": null,
-      "seconds": 0.32,
-      "inspected": 73,
-      "skipped": 0
-    },
-    {
-      "framework": "tf",
-      "dataset": "tabular",
-      "bug": "val_unnormalized",
-      "seed": 0,
-      "expected_check": "split_drift",
-      "detected": true,
-      "first_step": 5,
-      "first_split": "val",
-      "warnings": [
-        {
-          "check": "split_drift",
-          "code": "value_range",
-          "severity": "error",
-          "split": "val",
-          "step": 5,
-          "confidence": 0.95
-        }
-      ],
-      "info": [],
-      "final_loss": 0.05933136641979218,
-      "training_error": null,
-      "seconds": 1.2,
-      "inspected": 66,
-      "skipped": 7
-    },
-    {
-      "framework": "jax",
-      "dataset": "tabular",
       "bug": "val_unnormalized",
       "seed": 0,
       "expected_check": "split_drift",
@@ -3816,7 +3069,7 @@
       "info": [],
       "final_loss": 0.057274700701236726,
       "training_error": null,
-      "seconds": 1.21,
+      "seconds": 0.71,
       "inspected": 73,
       "skipped": 0
     },
@@ -3844,7 +3097,7 @@
       ],
       "final_loss": 1.6070479154586792,
       "training_error": null,
-      "seconds": 0.46,
+      "seconds": 0.35,
       "inspected": 73,
       "skipped": 0
     },
@@ -3859,20 +3112,20 @@
       "first_split": "train",
       "warnings": [
         {
+          "check": "split_drift",
+          "code": "normalization_differs",
+          "severity": "warning",
+          "split": "val",
+          "step": 5,
+          "confidence": 0.8
+        },
+        {
           "check": "labels",
           "code": "unshuffled",
           "severity": "warning",
           "split": "train",
           "step": 9,
           "confidence": 0.85
-        },
-        {
-          "check": "split_drift",
-          "code": "normalization_differs",
-          "severity": "warning",
-          "split": "val",
-          "step": 16,
-          "confidence": 0.8
         }
       ],
       "info": [
@@ -3880,9 +3133,9 @@
       ],
       "final_loss": 1.331390142440796,
       "training_error": null,
-      "seconds": 1.02,
-      "inspected": 68,
-      "skipped": 5
+      "seconds": 0.94,
+      "inspected": 65,
+      "skipped": 8
     },
     {
       "framework": "jax",
@@ -3908,7 +3161,7 @@
       ],
       "final_loss": 0.60350261926651,
       "training_error": null,
-      "seconds": 0.95,
+      "seconds": 0.77,
       "inspected": 73,
       "skipped": 0
     },
@@ -3934,7 +3187,7 @@
       "info": [],
       "final_loss": 0.10209454298019409,
       "training_error": null,
-      "seconds": 0.41,
+      "seconds": 0.4,
       "inspected": 73,
       "skipped": 0
     },
@@ -3960,9 +3213,9 @@
       "info": [],
       "final_loss": 0.13676272630691527,
       "training_error": null,
-      "seconds": 1.08,
-      "inspected": 71,
-      "skipped": 2
+      "seconds": 1.14,
+      "inspected": 62,
+      "skipped": 11
     },
     {
       "framework": "jax",
@@ -3986,7 +3239,7 @@
       "info": [],
       "final_loss": 0.13139473348855973,
       "training_error": null,
-      "seconds": 0.94,
+      "seconds": 0.75,
       "inspected": 72,
       "skipped": 1
     },
@@ -4012,7 +3265,7 @@
       "info": [],
       "final_loss": NaN,
       "training_error": null,
-      "seconds": 0.47,
+      "seconds": 0.34,
       "inspected": 73,
       "skipped": 0
     },
@@ -4038,7 +3291,7 @@
       "info": [],
       "final_loss": 1.6108903408050537,
       "training_error": null,
-      "seconds": 1.26,
+      "seconds": 0.95,
       "inspected": 64,
       "skipped": 9
     },
@@ -4064,9 +3317,9 @@
       "info": [],
       "final_loss": NaN,
       "training_error": null,
-      "seconds": 0.9,
-      "inspected": 72,
-      "skipped": 1
+      "seconds": 0.84,
+      "inspected": 71,
+      "skipped": 2
     },
     {
       "framework": "torch",
@@ -4081,7 +3334,7 @@
       "info": [],
       "final_loss": 0.05262965932488441,
       "training_error": null,
-      "seconds": 0.4,
+      "seconds": 0.39,
       "inspected": 73,
       "skipped": 0
     },
@@ -4098,9 +3351,9 @@
       "info": [],
       "final_loss": 0.05933136641979218,
       "training_error": null,
-      "seconds": 1.05,
-      "inspected": 64,
-      "skipped": 9
+      "seconds": 0.95,
+      "inspected": 65,
+      "skipped": 8
     },
     {
       "framework": "jax",
@@ -4115,9 +3368,9 @@
       "info": [],
       "final_loss": 0.057274700701236726,
       "training_error": null,
-      "seconds": 1.04,
-      "inspected": 57,
-      "skipped": 16
+      "seconds": 0.8,
+      "inspected": 69,
+      "skipped": 4
     },
     {
       "framework": "torch",
@@ -4132,7 +3385,7 @@
       "info": [],
       "final_loss": 0.05543363615870476,
       "training_error": null,
-      "seconds": 0.48,
+      "seconds": 0.38,
       "inspected": 73,
       "skipped": 0
     },
@@ -4149,9 +3402,9 @@
       "info": [],
       "final_loss": 0.05886338725686073,
       "training_error": null,
-      "seconds": 1.31,
-      "inspected": 72,
-      "skipped": 1
+      "seconds": 1.14,
+      "inspected": 64,
+      "skipped": 9
     },
     {
       "framework": "jax",
@@ -4166,9 +3419,9 @@
       "info": [],
       "final_loss": 0.05859478265047073,
       "training_error": null,
-      "seconds": 0.98,
-      "inspected": 70,
-      "skipped": 3
+      "seconds": 0.79,
+      "inspected": 73,
+      "skipped": 0
     },
     {
       "framework": "torch",
@@ -4183,7 +3436,7 @@
       "info": [],
       "final_loss": 0.7424844026565551,
       "training_error": null,
-      "seconds": 0.24,
+      "seconds": 0.17,
       "inspected": 46,
       "skipped": 0
     },
@@ -4200,7 +3453,7 @@
       "info": [],
       "final_loss": 0.41016501784324644,
       "training_error": null,
-      "seconds": 0.94,
+      "seconds": 1.17,
       "inspected": 44,
       "skipped": 2
     },
@@ -4217,9 +3470,9 @@
       "info": [],
       "final_loss": 0.4820586621761322,
       "training_error": null,
-      "seconds": 0.69,
-      "inspected": 46,
-      "skipped": 0
+      "seconds": 0.81,
+      "inspected": 45,
+      "skipped": 1
     },
     {
       "framework": "torch",
@@ -4234,7 +3487,7 @@
       "info": [],
       "final_loss": 0.45884388089179995,
       "training_error": null,
-      "seconds": 0.31,
+      "seconds": 0.33,
       "inspected": 73,
       "skipped": 0
     },
@@ -4251,9 +3504,9 @@
       "info": [],
       "final_loss": 0.5026374459266663,
       "training_error": null,
-      "seconds": 1.28,
-      "inspected": 62,
-      "skipped": 11
+      "seconds": 1.19,
+      "inspected": 66,
+      "skipped": 7
     },
     {
       "framework": "jax",
@@ -4268,7 +3521,7 @@
       "info": [],
       "final_loss": 0.49631096720695494,
       "training_error": null,
-      "seconds": 1.0,
+      "seconds": 0.7,
       "inspected": 73,
       "skipped": 0
     }
@@ -4278,9 +3531,9 @@
       "framework": "torch",
       "mode": "loop",
       "device": "cpu",
-      "epoch_seconds_without": 3.395,
-      "epoch_seconds_with": 3.574,
-      "overhead_pct": 5.3,
+      "epoch_seconds_without": 3.536,
+      "epoch_seconds_with": 3.79,
+      "overhead_pct": 7.2,
       "repeats": 3,
       "items_per_epoch": 3000,
       "batch_size": 64
@@ -4289,9 +3542,9 @@
       "framework": "tf",
       "mode": "loop",
       "device": "cpu",
-      "epoch_seconds_without": 1.576,
-      "epoch_seconds_with": 2.244,
-      "overhead_pct": 42.4,
+      "epoch_seconds_without": 1.646,
+      "epoch_seconds_with": 1.702,
+      "overhead_pct": 3.4,
       "repeats": 3,
       "items_per_epoch": 3000,
       "batch_size": 64
@@ -4300,9 +3553,9 @@
       "framework": "tf",
       "mode": "keras",
       "device": "cpu",
-      "epoch_seconds_without": 1.98,
-      "epoch_seconds_with": 2.578,
-      "overhead_pct": 30.2,
+      "epoch_seconds_without": 1.715,
+      "epoch_seconds_with": 1.91,
+      "overhead_pct": 11.4,
       "repeats": 3,
       "items_per_epoch": 3000,
       "batch_size": 64
@@ -4311,9 +3564,9 @@
       "framework": "jax",
       "mode": "loop",
       "device": "cpu",
-      "epoch_seconds_without": 2.913,
-      "epoch_seconds_with": 2.486,
-      "overhead_pct": -14.7,
+      "epoch_seconds_without": 2.418,
+      "epoch_seconds_with": 2.433,
+      "overhead_pct": 0.6,
       "repeats": 3,
       "items_per_epoch": 3000,
       "batch_size": 64

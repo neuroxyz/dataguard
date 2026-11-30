@@ -54,11 +54,11 @@ Set options per check with `dg.configure(checks={"val_augmentation": {...}})` or
 | `min_changed_fraction` | `0.05` |
 | `flip_tolerance` | `0.35` |
 | `crop_tolerance` | `0.8` |
-| `near_distance` | `6` |
+| `near_distance` | `0` |
 | `flip_distance` | `4` |
 
 Disable the check with `dg.configure(disable=["val_augmentation"])`.
 
 ## Known false positives
 
-Validation pipelines that are random on purpose (test-time augmentation) are reported; disable the check for them. When asynchronous inspection skips different validation batches in two passes, look-alike images can be counted as changed; the benchmark saw this occasionally on CIFAR-10 (see KNOWN_LIMITATIONS). Setting near_distance to 0 avoids it.
+Validation pipelines that are random on purpose (test-time augmentation) are reported; disable the check for them. Detection needs the same validation batches inspected in two passes; in very fast loops the asynchronous queue may skip them, so a random flip can go unnoticed. Use `dg.Session(async_=False)` for an audit. See [Known limitations](../limitations.md).
