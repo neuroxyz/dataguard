@@ -152,3 +152,40 @@ def clean_image_batches(n: int = 6, seed: int = 0, layout: str = "NCHW") -> list
         [normalize(natural_images(16, seed=seed + i, layout=layout), layout) for i in range(n)],
         seed,
     )
+
+
+def token_batch(
+    bs: int = 16,
+    width: int = 24,
+    pad_id: int = 0,
+    side: str = "right",
+    seed: int = 0,
+    vocab: int = 1000,
+    bos_id: int | None = None,
+    mask: str = "ok",
+) -> dict:
+    """A tokenized batch with realistic variable lengths and a chosen mask bug."""
+    rng = np.random.default_rng(seed)
+    lengths = rng.integers(width // 3, width - 2, bs)
+    ids = rng.integers(5, vocab, (bs, width))
+    if bos_id is not None:
+        ids[:, 0] = bos_id
+    real = np.arange(width)[None, :] < lengths[:, None]
+    if side == "left":
+        real = real[:, ::-1]
+        if bos_id is not None:
+            ids[np.arange(bs), width - lengths] = bos_id
+    elif side == "mixed":
+        flip = rng.random(bs) < 0.5
+        real[flip] = real[flip, ::-1]
+    ids = np.where(real, ids, pad_id)
+    m = real.astype(np.int64)
+    if mask == "inverted":
+        m = 1 - m
+    elif mask == "ones":
+        m = np.ones_like(m)
+    return {"input_ids": ids, "attention_mask": m, "labels": rng.integers(0, 4, bs)}
+
+
+def token_batches(n: int = 6, **kw: Any) -> list[dict]:
+    return [token_batch(seed=i, **kw) for i in range(n)]
