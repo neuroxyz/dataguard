@@ -52,12 +52,15 @@ def watch(
     sess = session or get_session()
     opts = {"num_classes": num_classes, "vocab_size": vocab_size, "pad_id": pad_id, **options}
 
+    from dataguard.wrappers import tf as tf_wrapper
     from dataguard.wrappers import torch as torch_wrapper
 
     if torch_wrapper.is_torch_loader(loader):
         if keras:
             raise ValueError("keras=True is only for tf.data datasets")
         return torch_wrapper.watch_torch(loader, sess, role, spec, opts)
+    if tf_wrapper.is_tf_dataset(loader):
+        return tf_wrapper.watch_tf(loader, sess, role, spec, opts, keras)
     if keras:
         raise ValueError("keras=True is only for tf.data datasets")
     try:
