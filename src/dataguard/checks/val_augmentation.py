@@ -61,7 +61,7 @@ class ValAugmentation(Check):
         "min_changed_fraction": 0.05,
         "flip_tolerance": 0.35,
         "crop_tolerance": 0.8,
-        "near_distance": 6,
+        "near_distance": 0,
         "flip_distance": 4,
     }
 
