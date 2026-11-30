@@ -1,24 +1,79 @@
-"""Top-level entry point that dispatches a loader to the matching framework wrapper."""
+"""Top-level entry points: :func:`watch` and :func:`explain`."""
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from typing import Any, TypeVar
+
+from dataguard.core.batchview import SPLITS
+from dataguard.core.session import Session, get_session
 
 T = TypeVar("T")
 
 
-def watch(loader: T, role: str = "train", **options: Any) -> T:
-    """Wrap ``loader`` so DataGuard can inspect the batches it yields.
+def watch(
+    loader: Any,
+    role: str = "train",
+    spec: Mapping[str, Any] | None = None,
+    num_classes: int | None = None,
+    vocab_size: int | None = None,
+    pad_id: int | None = None,
+    session: Session | None = None,
+    keras: bool = False,
+    **options: Any,
+) -> Any:
+    """Wrap ``loader`` so DataGuard inspects the batches it yields.
+
+    The returned object yields exactly the same batches, in the same order, as ``loader``.
 
     Args:
-        loader: A PyTorch DataLoader, a tf.data.Dataset, or any iterable of pytrees.
-        role: The split the loader serves: "train", "val" or "test".
-        **options: Loader-specific settings such as ``spec``, ``num_classes`` or ``pad_id``.
+        loader: A ``torch.utils.data.DataLoader``, a ``tf.data.Dataset`` (or tf.distribute
+            dataset), or any iterable or iterator of pytrees (the JAX path).
+        role: The split the loader serves: ``"train"``, ``"val"`` or ``"test"``.
+        spec: Optional roles, e.g. ``{"image": "0", "label": "1"}``.
+        num_classes: Number of classes, for label range checks.
+        vocab_size: Tokenizer vocabulary size, for token id checks.
+        pad_id: Padding token id.
+        session: Session to report to; defaults to the current session.
+        keras: For TensorFlow, return a ``tf.data.Dataset`` usable with ``model.fit``.
+        **options: More check options: ``bos_id``, ``eos_id``, ``unk_id``, ``ignore_index``,
+            ``layout`` (``"NCHW"``/``"NHWC"``), ``causal_lm``, ``expect_normalized``,
+            ``soft_labels``, ``multi_label``.
 
     Returns:
-        A wrapper that yields exactly the same batches as ``loader``.
+        A wrapper that behaves like ``loader``. For ``keras=True``, a ``tf.data.Dataset``.
 
     Raises:
-        NotImplementedError: Always, until the framework wrappers are implemented.
+        ValueError: If ``role`` is not a known split or ``keras=True`` is used without TF.
+        TypeError: If ``loader`` is not iterable.
     """
-    raise NotImplementedError("watch() is not implemented yet")
+    if role not in SPLITS:
+        raise ValueError(f"role must be one of {SPLITS}, got {role!r}")
+    sess = session or get_session()
+    opts = {"num_classes": num_classes, "vocab_size": vocab_size, "pad_id": pad_id, **options}
+
+    from dataguard.wrappers import torch as torch_wrapper
+
+    if torch_wrapper.is_torch_loader(loader):
+        if keras:
+            raise ValueError("keras=True is only for tf.data datasets")
+        return torch_wrapper.watch_torch(loader, sess, role, spec, opts)
+    if keras:
+        raise ValueError("keras=True is only for tf.data datasets")
+    try:
+        iter(loader)
+    except TypeError:
+        raise TypeError(
+            f"dg.watch() needs a DataLoader, a tf.data.Dataset or an iterable, got "
+            f"{type(loader).__name__}"
+        ) from None
+    import functools
+
+    from dataguard.adapters import adapt
+    from dataguard.core.watcher import Watcher
+    from dataguard.wrappers import WatchedIterable, WatchedIterator
+
+    watcher = Watcher(sess, role, "numpy", functools.partial(adapt), spec, opts)
+    if iter(loader) is loader:
+        return WatchedIterator(loader, watcher)
+    return WatchedIterable(loader, watcher)

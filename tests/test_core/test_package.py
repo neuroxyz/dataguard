@@ -16,9 +16,13 @@ def test_public_api() -> None:
     assert dataguard.__version__ == "0.0.1"
 
 
-def test_watch_is_not_implemented_yet() -> None:
-    with pytest.raises(NotImplementedError):
-        dataguard.watch([])
+def test_watch_rejects_bad_arguments() -> None:
+    with pytest.raises(ValueError):
+        dataguard.watch([], role="training")
+    with pytest.raises(TypeError):
+        dataguard.watch(42)
+    with pytest.raises(ValueError):
+        dataguard.watch([], keras=True)
 
 
 def test_importing_every_module_pulls_in_no_framework() -> None:
