@@ -4,7 +4,7 @@ Wrap a data loader with :func:`watch` and DataGuard inspects real batches as the
 reporting problems as :class:`Finding` objects collected by a :class:`Session`.
 """
 
-from dataguard._api import watch
+from dataguard._api import explain, watch
 from dataguard.core.finding import Finding
 from dataguard.core.report import DataGuardError
 from dataguard.core.sampler import SamplingPolicy
@@ -19,6 +19,7 @@ __all__ = [
     "Session",
     "__version__",
     "configure",
+    "explain",
     "get_session",
     "watch",
 ]

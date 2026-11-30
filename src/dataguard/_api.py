@@ -73,3 +73,40 @@ def watch(
     from dataguard.wrappers import jax as jax_wrapper
 
     return jax_wrapper.watch_iterable(loader, sess, role, spec, opts)
+
+
+def explain(check_id: str, file: Any = None) -> str:
+    """Print and return a longer explanation of a check, its config and its fixes.
+
+    Args:
+        check_id: Id of a registered check, e.g. ``"split_overlap"``.
+        file: Stream to print to; defaults to stdout. Pass ``False`` to only return the text.
+
+    Returns:
+        The explanation text.
+
+    Raises:
+        KeyError: If no check has that id; the message lists the known ids.
+    """
+    import sys
+    import textwrap
+
+    from dataguard.checks.base import registered_checks
+
+    checks = registered_checks()
+    if check_id not in checks:
+        raise KeyError(f"unknown check {check_id!r}; known checks: {', '.join(sorted(checks))}")
+    cls = checks[check_id]
+    lines = [f"{cls.id}: {cls.title}", "", *textwrap.wrap(cls.description, 88)]
+    config = {"min_batches": 3, **cls.default_config}
+    lines += ["", "Config (dg.configure(checks={...}) or Session(checks={...})):"]
+    lines += [f"  {k} = {v!r}" for k, v in config.items()]
+    if cls.fixes:
+        lines += ["", "Typical fixes:"]
+        for fw, snippet in cls.fixes.items():
+            lines.append(f"  [{fw}]")
+            lines += [f"    {s}" for s in snippet.splitlines()]
+    text = "\n".join(lines)
+    if file is not False:
+        print(text, file=file or sys.stdout)
+    return text
