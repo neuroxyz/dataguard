@@ -3,6 +3,7 @@
 from dataguard.checks import (
     channel_layout,
     empty_batch,
+    label_consistency,
     labels,
     nonfinite,
     normalization,
@@ -18,6 +19,7 @@ __all__ = [
     "CheckRegistry",
     "channel_layout",
     "empty_batch",
+    "label_consistency",
     "labels",
     "nonfinite",
     "normalization",
