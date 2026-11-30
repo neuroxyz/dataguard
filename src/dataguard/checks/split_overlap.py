@@ -71,9 +71,9 @@ class SplitOverlap(Check):
     default_config: ClassVar[dict[str, Any]] = {
         "min_matches": 3,
         "min_rate": 0.01,
-        "near_min_rate": 0.02,
-        "phash_distance": 4,
-        "thumbnail_tolerance": 0.35,
+        "near_min_rate": 0.05,
+        "phash_distance": 2,
+        "thumbnail_tolerance": 0.2,
         "minhash_threshold": 0.9,
     }
 
