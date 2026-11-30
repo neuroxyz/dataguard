@@ -1,0 +1,33 @@
+site_name: DataGuard
+site_description: Catch silent data-pipeline bugs while your model trains.
+repo_url: https://github.com/OWNER/dataguard
+theme:
+  name: material
+  features:
+    - content.code.copy
+    - content.tabs.link
+markdown_extensions:
+  - admonition
+  - tables
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+nav:
+  - Home: index.md
+  - Frameworks: frameworks.md
+  - Configuration: configuration.md
+  - Checks:
+      - Overview: checks/index.md
+      - channel_layout: checks/channel_layout.md
+      - empty_batch: checks/empty_batch.md
+      - label_consistency: checks/label_consistency.md
+      - label_learnability: checks/label_learnability.md
+      - labels: checks/labels.md
+      - nonfinite: checks/nonfinite.md
+      - normalization: checks/normalization.md
+      - padding_mask: checks/padding_mask.md
+      - split_drift: checks/split_drift.md
+      - split_overlap: checks/split_overlap.md
+      - tokenizer: checks/tokenizer.md
+      - val_augmentation: checks/val_augmentation.md
+  - FAQ: faq.md
