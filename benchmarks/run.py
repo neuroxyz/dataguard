@@ -233,6 +233,49 @@ def environment() -> dict:
     return env
 
 
+def save(
+    out_dir: Path,
+    mode: str,
+    st: dict,
+    sources: dict,
+    started: float,
+    runs: list[dict],
+    overhead: list[dict],
+    complete: bool,
+) -> dict:
+    """Write results.json; ``complete`` is False while the benchmark is still running."""
+    results = {
+        "mode": mode,
+        "complete": complete,
+        "settings": dict(st),
+        "datasets": sources,
+        "environment": environment(),
+        "gpu_note": "no GPU available; all measurements on CPU"
+        if all(o["device"] == "cpu" for o in overhead)
+        else "see device column",
+        "wall_seconds": round(time.time() - started, 1),
+        "runs": runs,
+        "overhead": overhead,
+    }
+    (out_dir / "results.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
+    return results
+
+
+def release_framework_memory(framework: str) -> None:
+    """Drop models, traced functions and compile caches kept alive between runs."""
+    import gc
+
+    if framework == "tf":
+        import tensorflow as tf
+
+        tf.keras.backend.clear_session()
+    elif framework == "jax":
+        import jax
+
+        jax.clear_caches()
+    gc.collect()
+
+
 def write_markdown(results: dict, path: Path) -> None:
     from benchmarks.report import render_markdown
 
@@ -272,6 +315,9 @@ def main(argv: list[str] | None = None) -> int:
                 for fw in frameworks:
                     r = run_one(fw, d, spec, seed, st)
                     runs.append(r)
+                    release_framework_memory(fw)
+                    # Saved after every run so an interrupted benchmark keeps its results.
+                    save(out_dir, mode, st, sources, started, runs, [], complete=False)
                     status = (
                         ("detected" if r["detected"] else "MISSED")
                         if r["expected_check"]
@@ -288,19 +334,7 @@ def main(argv: list[str] | None = None) -> int:
                         f"  ({r['training_error']})" if r["training_error"] else "",
                     )
     overhead = [] if args.skip_overhead else measure_overhead(frameworks, st)
-    results = {
-        "mode": mode,
-        "settings": {k: v for k, v in st.items()},
-        "datasets": sources,
-        "environment": environment(),
-        "gpu_note": "no GPU available; all measurements on CPU"
-        if all(o["device"] == "cpu" for o in overhead)
-        else "see device column",
-        "wall_seconds": round(time.time() - started, 1),
-        "runs": runs,
-        "overhead": overhead,
-    }
-    (out_dir / "results.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
+    results = save(out_dir, mode, st, sources, started, runs, overhead, complete=True)
     write_markdown(results, out_dir / "results.md")
     if overhead:
         from benchmarks.report import plot_overhead
