@@ -6,8 +6,19 @@ reporting problems as :class:`Finding` objects collected by a :class:`Session`.
 
 from dataguard._api import watch
 from dataguard.core.finding import Finding
-from dataguard.core.session import Session, configure
+from dataguard.core.report import DataGuardError
+from dataguard.core.sampler import SamplingPolicy
+from dataguard.core.session import Session, configure, get_session
 
 __version__ = "0.0.1"
 
-__all__ = ["Finding", "Session", "__version__", "configure", "watch"]
+__all__ = [
+    "DataGuardError",
+    "Finding",
+    "SamplingPolicy",
+    "Session",
+    "__version__",
+    "configure",
+    "get_session",
+    "watch",
+]

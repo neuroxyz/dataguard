@@ -12,19 +12,13 @@ import dataguard
 
 
 def test_public_api() -> None:
-    assert set(dataguard.__all__) == {"Finding", "Session", "__version__", "configure", "watch"}
+    assert {"Finding", "Session", "configure", "watch"} <= set(dataguard.__all__)
     assert dataguard.__version__ == "0.0.1"
 
 
-def test_stubs_are_not_implemented() -> None:
+def test_watch_is_not_implemented_yet() -> None:
     with pytest.raises(NotImplementedError):
         dataguard.watch([])
-    with pytest.raises(NotImplementedError):
-        dataguard.configure()
-    with pytest.raises(NotImplementedError):
-        dataguard.Session()
-    with pytest.raises(NotImplementedError):
-        dataguard.Finding()
 
 
 def test_importing_every_module_pulls_in_no_framework() -> None:

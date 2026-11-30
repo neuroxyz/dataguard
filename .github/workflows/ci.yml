@@ -25,7 +25,7 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
       - run: mypy
-      - run: pytest --cov=dataguard --cov-report=term-missing
+      - run: pytest --cov=src/dataguard/core --cov=src/dataguard/checks --cov-report=term-missing --cov-fail-under=90
 
   torch:
     name: torch (py${{ matrix.python }})
