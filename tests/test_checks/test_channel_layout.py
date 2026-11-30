@@ -41,3 +41,10 @@ def test_bgr_hint_needs_ten_batches(framework: str) -> None:
     f = next(f for f in sess.findings if f.code == "possible_bgr")
     assert f.confidence <= 0.5 and f.first_step == 9
     assert ("channel_layout", "possible_bgr") not in codes(run(framework, labeled(raw)))
+
+
+def test_bgr_hint_skips_normalized_images() -> None:
+    raw = [natural_images(16, seed=i) for i in range(12)]
+    bgr = [np.ascontiguousarray(x[:, ::-1]) for x in raw]
+    normalized = labeled([(x - 0.45) / 0.25 for x in bgr])
+    assert ("channel_layout", "possible_bgr") not in codes(run("numpy", normalized))

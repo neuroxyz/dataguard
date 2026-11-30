@@ -121,6 +121,11 @@ class ChannelLayout(Check):
     def _bgr(self, view: BatchView, state: StateStore, leaf: Leaf) -> list[Finding]:
         if leaf.channel_axis is None or leaf.array.shape[leaf.channel_axis] != 3:
             return []
+        # After per-channel normalization the channel means carry no color information, only
+        # normalization constants, so the hint is limited to raw pixel ranges; split_drift
+        # covers normalized inputs by comparing train with validation.
+        if float(np.nanmin(leaf.array)) < 0:
+            return []
         means = item_channel_means(leaf)
         means = means[np.isfinite(means).all(axis=1)]
         if len(means) == 0:
