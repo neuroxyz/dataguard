@@ -95,8 +95,8 @@ def infer_pad_id(ids: Array) -> int | None:
 def pad_positions(ids: Array, pad_id: int) -> tuple[Array, Array, Array]:
     """Boolean mask of edge padding plus per-row leading and trailing pad run lengths.
 
-    Only runs at the edges count, so a pad id that doubles as a real token (tokenizers that set
-    ``pad = eos``) inside the text is not mistaken for padding.
+    Only runs at the edges count, so a pad id that doubles as a real token (tokenizers that
+    set ``pad = eos``) inside the text is not mistaken for padding.
     """
     lead, trail = edge_runs(ids, pad_id)
     width = np.asarray(ids).shape[1]
