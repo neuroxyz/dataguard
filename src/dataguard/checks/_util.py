@@ -120,3 +120,33 @@ def token_mask_pairs(view: BatchView) -> list[tuple[Leaf, Leaf]]:
 def fmt_pct(x: float) -> str:
     """Format a fraction as a percentage for explanations."""
     return f"{100 * x:.1f}%" if x < 0.995 else "100%"
+
+
+def item_hashes(leaf: Leaf, pad_id: int | None) -> list[int]:
+    """Exact hash of every item of an input leaf; token items are hashed without padding."""
+    from dataguard.core.fingerprint import exact_hash, strip_pad
+
+    arr = np.asarray(leaf.array)
+    if leaf.role == "tokens" and arr.ndim == 2:
+        pad = pad_id if pad_id is not None else infer_pad_id(arr)
+        return [exact_hash(strip_pad(row, pad).astype(np.int64)) for row in arr]
+    return [exact_hash(item) for item in arr]
+
+
+def resolved_pad_id(view: BatchView, leaf: Leaf) -> int | None:
+    """``pad_id`` from the watcher options, else inferred from the token leaf."""
+    pad = view.meta.get("pad_id")
+    if pad is not None:
+        return int(pad)
+    return infer_pad_id(np.asarray(leaf.array)) if leaf.role == "tokens" else None
+
+
+def wilson(hits: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    """95% Wilson score interval for a binomial proportion."""
+    if n <= 0:
+        return 0.0, 1.0
+    p = hits / n
+    denom = 1 + z * z / n
+    centre = (p + z * z / (2 * n)) / denom
+    half = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / denom
+    return float(max(0.0, centre - half)), float(min(1.0, centre + half))

@@ -16,6 +16,7 @@ from dataguard.core.fingerprint import (
     minhash_similarity,
     popcount,
     strip_pad,
+    thumbnail,
     to_gray,
     token_minhash,
 )
@@ -140,6 +141,21 @@ def test_phash_index_query() -> None:
     for i in range(100):
         idx.add(i, "val", step=i)
     assert len(idx) == 10 and idx.nbytes() > 0
+    assert idx.thumbnail(0) is None and idx.record(0).split in ("train", "val")
+
+
+def test_thumbnails_confirm_near_duplicates() -> None:
+    idx = PhashIndex(capacity=4, thumbnails=True)
+    img = smooth_image(5)
+    idx.add(image_phash(img, "NCHW"), "train", step=1, thumb=thumbnail(img, "NCHW"))
+    noisy = img + rng.normal(0, 0.02, img.shape).astype(np.float32)
+    ((_dist, slot),) = idx.query_slots(image_phash(noisy, "NCHW"), max_distance=4)
+    stored = idx.thumbnail(slot)
+    assert stored is not None and stored.shape == (64,)
+    close = np.abs(stored.astype(np.float32) - thumbnail(noisy, "NCHW")).mean()
+    far = np.abs(stored.astype(np.float32) - thumbnail(smooth_image(6), "NCHW")).mean()
+    assert close < 0.2 < far
+    assert idx.nbytes() > 4 * 64 * 2
 
 
 def test_minhash_index_finds_near_duplicates() -> None:

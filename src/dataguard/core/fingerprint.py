@@ -297,39 +297,75 @@ class FingerprintStore:
         return self._slots.nbytes() + self._keys.nbytes + 100 * len(self._where)
 
 
-class PhashIndex:
-    """Bounded set of image hashes searchable by Hamming distance."""
+def thumbnail(item: np.ndarray[Any, Any], layout: str | None = None) -> np.ndarray[Any, Any]:
+    """Return a contrast-normalized 8x8 grayscale thumbnail used to confirm near duplicates."""
+    gray = np.nan_to_num(to_gray(item, layout), nan=0.0, posinf=0.0, neginf=0.0)
+    small = _area_resize(_area_resize(gray, 8, 0), 8, 1).reshape(-1)
+    return np.asarray(((small - small.mean()) / (small.std() + 1e-6)).astype(np.float16))
 
-    def __init__(self, capacity: int = 50_000, seed: int = 0) -> None:
+
+class PhashIndex:
+    """Bounded set of image hashes searchable by Hamming distance.
+
+    Args:
+        capacity: Maximum number of hashes; reservoir replacement beyond it.
+        seed: Seed for the reservoir.
+        thumbnails: Also keep an 8x8 thumbnail per entry (128 bytes) for verification.
+    """
+
+    def __init__(self, capacity: int = 50_000, seed: int = 0, thumbnails: bool = False) -> None:
         self._slots = _Slots(capacity, seed)
         self._hashes = np.zeros(self._slots.capacity, dtype=_U64)
+        self._thumbs = np.zeros((self._slots.capacity, 64), np.float16) if thumbnails else None
 
     def add(
-        self, phash: int, split: str, step: int, index: int = -1, epoch: int = 0, value: int = 0
+        self,
+        phash: int,
+        split: str,
+        step: int,
+        index: int = -1,
+        epoch: int = 0,
+        value: int = 0,
+        thumb: np.ndarray[Any, Any] | None = None,
     ) -> None:
-        """Insert one hash with its record."""
+        """Insert one hash with its record (and thumbnail, if the index keeps them)."""
         slot = self._slots.next_slot()
         if slot is None:
             return
         self._hashes[slot] = _U64(phash)
+        if self._thumbs is not None and thumb is not None:
+            self._thumbs[slot] = thumb
         self._slots.write(slot, split, step, index, epoch, value)
 
-    def query(self, phash: int, max_distance: int = 4) -> list[tuple[int, Record]]:
-        """Return ``(distance, record)`` pairs within ``max_distance``, nearest first."""
+    def query_slots(self, phash: int, max_distance: int = 4) -> list[tuple[int, int]]:
+        """Return ``(distance, slot)`` pairs within ``max_distance``, nearest first."""
         n = self._slots.size
         if n == 0:
             return []
         dist = popcount(self._hashes[:n] ^ _U64(phash))
         hits = np.flatnonzero(dist <= max_distance)
         order = hits[np.argsort(dist[hits], kind="stable")]
-        return [(int(dist[i]), self._slots.read(int(i))) for i in order]
+        return [(int(dist[i]), int(i)) for i in order]
+
+    def query(self, phash: int, max_distance: int = 4) -> list[tuple[int, Record]]:
+        """Return ``(distance, record)`` pairs within ``max_distance``, nearest first."""
+        return [(d, self._slots.read(s)) for d, s in self.query_slots(phash, max_distance)]
+
+    def record(self, slot: int) -> Record:
+        """Return the record stored in ``slot``."""
+        return self._slots.read(slot)
+
+    def thumbnail(self, slot: int) -> np.ndarray[Any, Any] | None:
+        """Return the thumbnail stored in ``slot``, if thumbnails are kept."""
+        return None if self._thumbs is None else self._thumbs[slot]
 
     def __len__(self) -> int:
         return self._slots.size
 
     def nbytes(self) -> int:
         """Approximate memory use in bytes."""
-        return self._slots.nbytes() + self._hashes.nbytes
+        thumbs = 0 if self._thumbs is None else self._thumbs.nbytes
+        return self._slots.nbytes() + self._hashes.nbytes + thumbs
 
 
 class MinHashIndex:

@@ -189,3 +189,109 @@ def token_batch(
 
 def token_batches(n: int = 6, **kw: Any) -> list[dict]:
     return [token_batch(seed=i, **kw) for i in range(n)]
+
+
+def run_splits(
+    framework: str,
+    train: list[Any],
+    val: list[Any],
+    epochs: int = 2,
+    session: dg.Session | None = None,
+    train_kwargs: dict[str, Any] | None = None,
+    val_kwargs: dict[str, Any] | None = None,
+    **watch_kwargs: Any,
+) -> dg.Session:
+    """Alternate full train epochs and validation passes, like a real training loop.
+
+    ``train`` and ``val`` are lists of batches, or callables ``epoch -> batches`` for
+    pipelines whose content changes per epoch (augmentation, reshuffled labels).
+    """
+    sess = session or dg.Session(mode="silent", async_=False, summary_on_exit=False)
+    tr_batches = train if callable(train) else (lambda e: train)
+    va_batches = val if callable(val) else (lambda e: val)
+    if framework == "torch" or framework == "numpy" or framework == "jax":
+        # Epoch-dependent content needs a loader that re-reads the source on every iter().
+        class Source:
+            def __init__(self, fn: Callable[[int], list[Any]]) -> None:
+                self.fn, self.epoch = fn, -1
+
+            def __iter__(self) -> Iterator[Any]:
+                self.epoch += 1
+                return iter(self.fn(self.epoch))
+
+        tr_src, va_src = Source(tr_batches), Source(va_batches)
+        conv = _converter(framework)
+        tr_loader = dg.watch(
+            _mapped(tr_src, conv),
+            role="train",
+            session=sess,
+            **{**watch_kwargs, **(train_kwargs or {})},
+        )
+        va_loader = dg.watch(
+            _mapped(va_src, conv),
+            role="val",
+            session=sess,
+            **{**watch_kwargs, **(val_kwargs or {})},
+        )
+    else:
+        import tensorflow as tf
+
+        state = {"train": -1, "val": -1}
+
+        def ds_for(name: str, fn: Callable[[int], list[Any]]) -> Any:
+            first = fn(0)[0]
+            sig = tree_map(
+                lambda a: tf.TensorSpec(shape=(None,) * a.ndim, dtype=tf.as_dtype(a.dtype)),
+                first,
+            )
+
+            def gen() -> Iterator[Any]:
+                state[name] += 1
+                yield from fn(state[name])
+
+            return tf.data.Dataset.from_generator(gen, output_signature=sig)
+
+        tr_loader = dg.watch(
+            ds_for("train", tr_batches),
+            role="train",
+            session=sess,
+            **{**watch_kwargs, **(train_kwargs or {})},
+        )
+        va_loader = dg.watch(
+            ds_for("val", va_batches),
+            role="val",
+            session=sess,
+            **{**watch_kwargs, **(val_kwargs or {})},
+        )
+    for _ in range(epochs):
+        for _ in tr_loader:
+            pass
+        for _ in va_loader:
+            pass
+    return sess
+
+
+def _converter(framework: str) -> Callable[[Any], Any]:
+    if framework == "torch":
+        import torch
+
+        return lambda b: tree_map(torch.as_tensor, b)
+    if framework == "jax":
+        import jax.numpy as jnp
+
+        return lambda b: tree_map(jnp.asarray, b)
+    return lambda b: b
+
+
+class _mapped:
+    """Re-iterable that converts each batch of a re-iterable source."""
+
+    def __init__(self, source: Any, fn: Callable[[Any], Any]) -> None:
+        self.source, self.fn = source, fn
+
+    def __iter__(self) -> Iterator[Any]:
+        return (self.fn(b) for b in self.source)
+
+
+def batched(x: np.ndarray, y: np.ndarray, bs: int = 32) -> list[tuple]:
+    return [(x[i : i + bs], y[i : i + bs]) for i in range(0, len(x), bs)]

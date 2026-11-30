@@ -72,6 +72,7 @@ class Session:
         self.state = StateStore()
         self.registry = CheckRegistry(config=checks, disabled=disable)
         self.memory_budget_mb = float(memory_budget_mb)
+        self.state.get(("memory_budget_mb",), lambda: self.memory_budget_mb)
         self.summary_on_exit = summary_on_exit
         self.watchers: dict[str, list[Any]] = defaultdict(list)
         self._lock = threading.RLock()

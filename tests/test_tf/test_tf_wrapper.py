@@ -18,8 +18,8 @@ def silent() -> dg.Session:
     return dg.Session(mode="silent", async_=False, summary_on_exit=False)
 
 
-def xy(n: int = 64) -> tf.data.Dataset:
-    rng = np.random.default_rng(0)
+def xy(n: int = 64, seed: int = 0) -> tf.data.Dataset:
+    rng = np.random.default_rng(seed)
     x = rng.normal(size=(n, 20)).astype(np.float32)
     y = (x[:, 0] > 0).astype(np.int64)
     return tf.data.Dataset.from_tensor_slices((x, y)).batch(16)
@@ -107,7 +107,7 @@ def test_keras_fit_end_to_end() -> None:
     tf.keras.utils.set_random_seed(0)
     sess = dg.Session(mode="warn", summary_on_exit=False)
     train = dg.watch(xy(160), keras=True, session=sess, num_classes=2)
-    val = dg.watch(xy(64), role="val", keras=True, session=sess, num_classes=2)
+    val = dg.watch(xy(64, seed=1), role="val", keras=True, session=sess, num_classes=2)
     model = tf.keras.Sequential(
         [
             tf.keras.Input((20,)),

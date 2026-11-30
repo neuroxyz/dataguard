@@ -88,6 +88,11 @@ class StateStore:
         """Return the :class:`RunningStats` stored under ``("stats", *key)``."""
         return self.get(("stats", *key), RunningStats)
 
+    def budget_bytes(self, fraction: float) -> int:
+        """Bytes of the session memory budget granted to a store taking ``fraction`` of it."""
+        budget_mb = self.get(("memory_budget_mb",), lambda: 200.0)
+        return int(float(budget_mb) * 1024 * 1024 * fraction)
+
     def keys(self) -> list[tuple[Any, ...]]:
         """Return all stored keys."""
         with self._lock:
