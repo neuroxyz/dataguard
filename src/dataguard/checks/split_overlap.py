@@ -111,8 +111,13 @@ class SplitOverlap(Check):
                     val_side.near.discard(key)
                     continue
                 hit = self._near_lookup(other, leaf, near_item)
-                if hit is not None and key not in val_side.near and key not in val_side.matched:
-                    val_side.near.add(key)
+                if hit is None:
+                    continue
+                # Count the validation item, whichever side is being processed: a stored
+                # record carries the exact hash of the item it describes in ``value``.
+                val_key = key if view.split != "train" else hit.value
+                if val_key not in val_side.near and val_key not in val_side.matched:
+                    val_side.near.add(val_key)
                     if len(val_side.examples) < 5:
                         val_side.examples.append(
                             {

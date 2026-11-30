@@ -48,6 +48,8 @@ def test_near_duplicates(framework: str) -> None:
     assert codes(sess, "warning") == {("split_overlap", "near_duplicate")}
     f = sess.findings[0]
     assert f.evidence["near_matches"] >= 12 and 1 <= len(f.evidence["examples"]) <= 5
+    # Each validation item is counted once, whichever side found the match.
+    assert f.evidence["near_matches"] <= 16 <= f.evidence["val_items_checked"]
 
 
 def test_text_exact_and_near_overlap() -> None:
