@@ -42,7 +42,7 @@ def finite(arr: Array) -> Array:
     """Return the finite values of ``arr`` as a flat array."""
     flat = np.asarray(arr).reshape(-1)
     if np.issubdtype(flat.dtype, np.floating):
-        return flat[np.isfinite(flat)]
+        return np.asarray(flat[np.isfinite(flat)])
     return flat
 
 

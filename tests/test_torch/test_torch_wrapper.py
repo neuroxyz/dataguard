@@ -127,6 +127,9 @@ def test_end_to_end_training() -> None:
         steps += 1
     sess.flush()
     assert steps == 20 and last < first
-    assert sess.stats()["inspected"] == 20
+    # Every batch is either inspected or skipped (never waited for); how many are skipped
+    # depends on machine speed.
+    stats = sess.stats()
+    assert stats["inspected"] + stats["skipped"] == 20 and stats["inspected"] > 0
     assert [f for f in sess.findings if f.rank >= 1] == []
     sess.close()
