@@ -272,4 +272,5 @@ def _label_candidate(arr: np.ndarray[Any, Any]) -> bool:
     if np.issubdtype(arr.dtype, np.integer):
         # Sequence labels use a negative ignore index (e.g. -100) that token ids never contain.
         return bool(arr.shape[1] == 1 or (arr.size > 0 and arr.min() < 0))
-    return _looks_one_hot(arr)
+    # Multi-hot or malformed one-hot rows are still labels when they sit in the label slot.
+    return _looks_one_hot(arr) or (arr.shape[1] >= 2 and _is_binary(arr))
