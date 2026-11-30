@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    name: core (numpy only, py${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: mypy
+      - run: pytest --cov=dataguard --cov-report=term-missing
+
+  torch:
+    name: torch (py${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      # Only this extra is installed, so passing tests prove the other frameworks stay optional.
+      - run: pip install -e ".[dev,torch]" --extra-index-url https://download.pytorch.org/whl/cpu
+      - run: pytest -m "torch or not (torch or tf or jax)"
+
+  tf:
+    name: tf (py${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      # Only this extra is installed, so passing tests prove the other frameworks stay optional.
+      - run: pip install -e ".[dev,tf]"
+      - run: pytest -m "tf or not (torch or tf or jax)"
+
+  jax:
+    name: jax (py${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      # Only this extra is installed, so passing tests prove the other frameworks stay optional.
+      - run: pip install -e ".[dev,jax]"
+      - run: pytest -m "jax or not (torch or tf or jax)"

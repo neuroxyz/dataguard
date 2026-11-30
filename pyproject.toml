@@ -1,0 +1,76 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dataguard"
+version = "0.0.1"
+description = "Catch silent data-pipeline bugs while your model trains, in PyTorch, TensorFlow and JAX."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+torch = ["torch>=2.1"]
+tf = ["tensorflow>=2.15"]
+jax = ["jax>=0.4.20"]
+all = ["dataguard[torch,tf,jax]"]
+dev = ["pytest", "pytest-cov", "ruff", "mypy", "hypothesis", "rich"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dataguard"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.10"
+files = ["src/dataguard"]
+warn_unused_configs = true
+warn_redundant_casts = true
+
+# Core and checks must stay strictly typed; adapters and wrappers touch untyped framework APIs.
+[[tool.mypy.overrides]]
+module = ["dataguard.core.*", "dataguard.checks.*"]
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+disallow_untyped_calls = true
+disallow_untyped_decorators = true
+disallow_any_generics = true
+disallow_subclassing_any = true
+check_untyped_defs = true
+no_implicit_optional = true
+no_implicit_reexport = true
+strict_equality = true
+warn_return_any = true
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+module = ["torch.*", "tensorflow.*", "jax.*", "jaxlib.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+    "torch: requires PyTorch",
+    "tf: requires TensorFlow",
+    "jax: requires JAX",
+]
