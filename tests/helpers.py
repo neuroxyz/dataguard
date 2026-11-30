@@ -129,7 +129,10 @@ IMAGENET_STD = np.array([0.229, 0.224, 0.225], np.float32)
 def natural_images(n: int, size: int = 16, seed: int = 0, layout: str = "NCHW") -> np.ndarray:
     """Smooth RGB images in [0, 1] whose channel statistics resemble natural photos."""
     rng = np.random.default_rng(seed)
-    blocks = rng.normal(0, 1, (n, 1, 4, 4)) + 0.4 * rng.normal(0, 1, (n, 3, 4, 4))
+    # Shared luminance plus channel-specific color noise (green tracks luminance most closely,
+    # blue least), which gives the unequal channel correlations of real photos.
+    chroma = np.array([0.35, 0.15, 0.6]).reshape(1, 3, 1, 1)
+    blocks = rng.normal(0, 1, (n, 1, 4, 4)) + chroma * rng.normal(0, 1, (n, 3, 4, 4))
     img = np.kron(blocks, np.ones((1, 1, size // 4, size // 4)))
     img = img + 0.1 * rng.normal(0, 1, img.shape)
     img = IMAGENET_MEAN[None, :, None, None] + 0.2 * img

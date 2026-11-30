@@ -9,6 +9,7 @@ from dataguard.checks import (
     padding_mask,
     split_overlap,
     tokenizer,
+    val_augmentation,
 )
 from dataguard.checks.base import Check, CheckRegistry, register_check, registered_checks
 
@@ -25,4 +26,5 @@ __all__ = [
     "registered_checks",
     "split_overlap",
     "tokenizer",
+    "val_augmentation",
 ]
