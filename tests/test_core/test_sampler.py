@@ -28,6 +28,9 @@ def test_choose_items_is_bounded_sorted_and_seeded() -> None:
     b = Sampler(SamplingPolicy(max_items=8, seed=1)).choose_items(100)
     assert len(a) == 8 and list(a) == sorted(a) and (a == b).all()
     assert list(Sampler(SamplingPolicy(max_items=8)).choose_items(5)) == [0, 1, 2, 3, 4]
+    s = Sampler(SamplingPolicy(max_items=8, seed=3))
+    first, again = s.choose_items(100, position=4), s.choose_items(100, position=4)
+    assert (first == again).all() and not (first == s.choose_items(100, position=5)).all()
 
 
 def test_inline_mode_runs_immediately_and_swallows_errors() -> None:

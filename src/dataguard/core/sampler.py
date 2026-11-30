@@ -76,10 +76,19 @@ class Sampler:
             self.not_sampled += 1
         return False
 
-    def choose_items(self, batch_size: int) -> np.ndarray[Any, Any]:
-        """Return sorted indices of at most ``max_items`` items to inspect from a batch."""
+    def choose_items(self, batch_size: int, position: int | None = None) -> np.ndarray[Any, Any]:
+        """Return sorted indices of at most ``max_items`` items to inspect from a batch.
+
+        Args:
+            batch_size: Items in the batch.
+            position: When given, the choice depends only on the seed and this position, so
+                repeated passes over the same data inspect the same items.
+        """
         if batch_size <= self.policy.max_items:
             return np.arange(batch_size)
+        if position is not None:
+            rng = np.random.default_rng([self.policy.seed, position])
+            return np.sort(rng.choice(batch_size, size=self.policy.max_items, replace=False))
         with self._lock:
             picked = self.rng.choice(batch_size, size=self.policy.max_items, replace=False)
         return np.sort(picked)

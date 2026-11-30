@@ -124,7 +124,14 @@ class Watcher:
         self.session.reporter.raise_pending()
 
     def _build_view(self, batch: Any, step: int, in_epoch: int) -> BatchView:
-        adapted = self.adapter(batch, self.session.sampler.choose_items)
+        sampler = self.session.sampler
+        # Validation passes are compared with each other, so they pick the same items each time.
+        position = None if self.role == "train" else in_epoch
+
+        def choose(n: int) -> np.ndarray[Any, Any]:
+            return sampler.choose_items(n, position=position)
+
+        adapted = self.adapter(batch, choose)
         if len(self._batch_sizes) < 1000:
             self._batch_sizes.append(adapted.batch_size)
         for path, note in adapted.notes:
