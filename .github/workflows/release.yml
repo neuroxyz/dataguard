@@ -44,7 +44,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: testpypi
-      url: https://test.pypi.org/p/dataguard
+      url: https://test.pypi.org/p/dataguard-ml
     permissions:
       id-token: write
     steps:
@@ -62,7 +62,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: pypi
-      url: https://pypi.org/p/dataguard
+      url: https://pypi.org/p/dataguard-ml
     permissions:
       id-token: write
     steps:

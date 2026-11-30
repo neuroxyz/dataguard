@@ -11,9 +11,11 @@ inspects a sample of the real batches on a background thread, and tells you in p
 what is wrong, why it hurts, and how to fix it in your framework.
 
 ```bash
-pip install dataguard            # numpy only; frameworks are optional
-pip install "dataguard[torch]"   # or [tf], [jax], [all]
+pip install dataguard-ml            # numpy only; frameworks are optional
+pip install "dataguard-ml[torch]"   # or [tf], [jax], [all]
 ```
+
+The package installs as `dataguard-ml` and imports as `dataguard`.
 
 ## Quickstart
 

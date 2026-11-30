@@ -1,6 +1,5 @@
 site_name: DataGuard
 site_description: Catch silent data-pipeline bugs while your model trains.
-repo_url: https://github.com/OWNER/dataguard
 theme:
   name: material
   features:
@@ -10,6 +9,9 @@ markdown_extensions:
   - admonition
   - tables
   - pymdownx.superfences
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
   - pymdownx.tabbed:
       alternate_style: true
 nav:
@@ -30,4 +32,5 @@ nav:
       - split_overlap: checks/split_overlap.md
       - tokenizer: checks/tokenizer.md
       - val_augmentation: checks/val_augmentation.md
+  - Known limitations: limitations.md
   - FAQ: faq.md

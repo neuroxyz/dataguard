@@ -2,7 +2,7 @@
 
 The same `dg.watch` call works everywhere; it picks the right wrapper from the object you
 pass. Framework modules are imported only when a value of that framework is seen, so
-`pip install dataguard` needs nothing but numpy.
+`pip install dataguard-ml` needs nothing but numpy.
 
 ## PyTorch
 

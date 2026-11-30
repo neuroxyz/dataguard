@@ -4,12 +4,13 @@ All notable changes to this project are documented in this file. The format foll
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## Unreleased
 
-## [0.1.0] - 2026-11-30
+## 0.1.0 - 2026-11-30
 
 ### Added
 
+- Published on PyPI as `dataguard-ml`; the import name is `dataguard`.
 - `dg.watch()`: one call that wraps a PyTorch `DataLoader`, a `tf.data.Dataset` (custom
   loops, Keras `fit` with `keras=True`, and `tf.distribute` datasets) or any iterable of JAX
   pytrees, yielding the same batches in the same order.
@@ -31,5 +32,3 @@ All notable changes to this project are documented in this file. The format foll
   frameworks, with detection, false-positive and overhead results.
 - Documentation site, five runnable examples and three Colab notebooks.
 
-[Unreleased]: https://github.com/OWNER/dataguard/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/OWNER/dataguard/releases/tag/v0.1.0

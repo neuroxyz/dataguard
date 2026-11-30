@@ -17,7 +17,7 @@ check is disabled. Only `mode="raise"` raises, on purpose, on the first error.
 Most checks need evidence from several batches, and some need two epochs or two validation
 passes (`val_augmentation`, `label_consistency`). Inputs that change every epoch (random
 augmentation) cannot be tracked by exact fingerprints. See
-[KNOWN_LIMITATIONS](https://github.com/OWNER/dataguard/blob/main/benchmarks/KNOWN_LIMITATIONS.md)
+[Known limitations](limitations.md)
 for measured misses.
 
 **A warning is wrong for my data. How do I silence it?**

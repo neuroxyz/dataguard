@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "dataguard"
+name = "dataguard-ml"
 version = "0.1.0"
 description = "Catch silent data-pipeline bugs while your model trains, in PyTorch, TensorFlow and JAX."
 readme = "README.md"
@@ -26,7 +26,7 @@ classifiers = [
 torch = ["torch>=2.1"]
 tf = ["tensorflow>=2.15"]
 jax = ["jax>=0.4.20"]
-all = ["dataguard[torch,tf,jax]"]
+all = ["dataguard-ml[torch,tf,jax]"]
 dev = ["pytest", "pytest-cov", "ruff", "mypy", "hypothesis", "rich"]
 
 [tool.hatch.build.targets.wheel]

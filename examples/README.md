@@ -12,9 +12,9 @@ bug, marked `# BUG`, that DataGuard reports while it trains.
 | `hf_text_classification.py` | PyTorch + Hugging Face `tokenizers` | model vocabulary smaller than the tokenizer's | `tokenizer` |
 
 ```bash
-pip install "dataguard[torch]" && python examples/torch_cifar.py
-pip install "dataguard[tf]" && python examples/keras_fit.py
-pip install "dataguard[jax]" flax optax && python examples/jax_flax_mnist.py
+pip install "dataguard-ml[torch]" && python examples/torch_cifar.py
+pip install "dataguard-ml[tf]" && python examples/keras_fit.py
+pip install "dataguard-ml[jax]" flax optax && python examples/jax_flax_mnist.py
 ```
 
 `notebooks/` holds Colab-ready versions of the PyTorch, TensorFlow and JAX examples.
