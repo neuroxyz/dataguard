@@ -120,3 +120,35 @@ def text_batches(n: int = 4, seed: int = 0) -> list[dict]:
             {"input_ids": ids * mask, "attention_mask": mask, "labels": rng.integers(0, 4, 8)}
         )
     return out
+
+
+IMAGENET_MEAN = np.array([0.485, 0.456, 0.406], np.float32)
+IMAGENET_STD = np.array([0.229, 0.224, 0.225], np.float32)
+
+
+def natural_images(n: int, size: int = 16, seed: int = 0, layout: str = "NCHW") -> np.ndarray:
+    """Smooth RGB images in [0, 1] whose channel statistics resemble natural photos."""
+    rng = np.random.default_rng(seed)
+    blocks = rng.normal(0, 1, (n, 1, 4, 4)) + 0.4 * rng.normal(0, 1, (n, 3, 4, 4))
+    img = np.kron(blocks, np.ones((1, 1, size // 4, size // 4)))
+    img = img + 0.1 * rng.normal(0, 1, img.shape)
+    img = IMAGENET_MEAN[None, :, None, None] + 0.2 * img
+    img = np.clip(img, 0, 1).astype(np.float32)
+    return img if layout == "NCHW" else np.ascontiguousarray(np.moveaxis(img, 1, -1))
+
+
+def normalize(img: np.ndarray, layout: str = "NCHW") -> np.ndarray:
+    shape = (1, 3, 1, 1) if layout == "NCHW" else (1, 1, 1, 3)
+    return ((img - IMAGENET_MEAN.reshape(shape)) / IMAGENET_STD.reshape(shape)).astype(np.float32)
+
+
+def labeled(images: list[np.ndarray], seed: int = 0, num_classes: int = 10) -> list[tuple]:
+    rng = np.random.default_rng(seed)
+    return [(x, rng.integers(0, num_classes, len(x))) for x in images]
+
+
+def clean_image_batches(n: int = 6, seed: int = 0, layout: str = "NCHW") -> list[tuple]:
+    return labeled(
+        [normalize(natural_images(16, seed=seed + i, layout=layout), layout) for i in range(n)],
+        seed,
+    )
