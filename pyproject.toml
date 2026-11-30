@@ -32,6 +32,18 @@ dev = ["pytest", "pytest-cov", "ruff", "mypy", "hypothesis", "rich"]
 [tool.hatch.build.targets.wheel]
 packages = ["src/dataguard"]
 
+# An explicit list keeps local tooling files and caches out of the published sdist.
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src/dataguard",
+    "/tests",
+    "/README.md",
+    "/LICENSE",
+    "/CHANGELOG.md",
+    "/CONTRIBUTING.md",
+    "/pyproject.toml",
+]
+
 [tool.ruff]
 line-length = 100
 target-version = "py310"

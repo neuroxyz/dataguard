@@ -20,3 +20,6 @@ benchmarks/.cache/
 
 # Docs build
 site/
+
+# Test caches
+.hypothesis/
