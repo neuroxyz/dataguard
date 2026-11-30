@@ -65,6 +65,8 @@ def test_dedup_increments_count() -> None:
     assert not new and again is first
     assert first.count == 2 and first.first_step == 3 and first.last_step == 9
     assert first.evidence == {"x": 1}
+    store.add(make(explanation="Now 10%. Updated."))
+    assert first.explanation == "Now 10%. Updated."
     _, new = store.add(make(split="val"))
     assert new and len(store) == 2
 
@@ -76,6 +78,8 @@ def test_dedup_upgrades_severity() -> None:
     assert upgraded and stored.severity == "error" and stored.title == "worse"
     stored, upgraded = store.add(make(severity="warning", confidence=0.95))
     assert not upgraded and stored.severity == "error" and stored.confidence == 0.95
+    stored, _ = store.add(make(severity="warning", confidence=0.1))
+    assert stored.confidence == 0.95
 
 
 def test_sorted_worst_first_and_clear() -> None:

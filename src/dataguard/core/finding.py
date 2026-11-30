@@ -133,15 +133,15 @@ class FindingStore:
                 return finding, True
             existing.count += finding.count
             existing.last_step = max(existing.last_step, finding.last_step)
+            # Explanations quote the evidence, so both always describe the latest sighting.
             existing.evidence = finding.evidence
+            existing.explanation = finding.explanation
+            existing.title = finding.title
+            existing.fix = finding.fix or existing.fix
             upgraded = finding.rank > existing.rank
-            if upgraded or finding.confidence > existing.confidence:
-                if upgraded:
-                    existing.severity = finding.severity
-                existing.confidence = max(existing.confidence, finding.confidence)
-                existing.title = finding.title
-                existing.explanation = finding.explanation
-                existing.fix = finding.fix or existing.fix
+            if upgraded:
+                existing.severity = finding.severity
+            existing.confidence = max(existing.confidence, finding.confidence)
             return existing, upgraded
 
     def all(self) -> list[Finding]:
