@@ -70,13 +70,6 @@ def watch(
             f"dg.watch() needs a DataLoader, a tf.data.Dataset or an iterable, got "
             f"{type(loader).__name__}"
         ) from None
-    import functools
+    from dataguard.wrappers import jax as jax_wrapper
 
-    from dataguard.adapters import adapt
-    from dataguard.core.watcher import Watcher
-    from dataguard.wrappers import WatchedIterable, WatchedIterator
-
-    watcher = Watcher(sess, role, "numpy", functools.partial(adapt), spec, opts)
-    if iter(loader) is loader:
-        return WatchedIterator(loader, watcher)
-    return WatchedIterable(loader, watcher)
+    return jax_wrapper.watch_iterable(loader, sess, role, spec, opts)
