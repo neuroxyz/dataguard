@@ -13,6 +13,12 @@ python -m benchmarks.run --quick   # 1 seed, 3k-item subsets: about 10-15 minute
 python -m benchmarks.run --full    # 3 seeds, 10k/20k-item subsets: about 1-2 hours on CPU
 ```
 
+The full run trains a few hundred small models in one process with all three frameworks
+loaded; on a 16 GB machine with other programs open it was once stopped for low memory, so
+close memory-hungry programs first. Results are saved after every run
+(`"complete": false` until the end), so an interrupted run keeps what it measured; the
+markdown table and chart are written at the end, or with `python -m benchmarks.report`.
+
 Results are written to `benchmarks/results/`:
 
 - `results.json`: every run (framework, dataset, bug, seed, findings, first detection

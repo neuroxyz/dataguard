@@ -23,7 +23,8 @@ fills and about 40% of batches are skipped rather than slowing training down. Wi
 quick benchmark's 3,000 training images and 2 epochs, the probe buffer stays below 2,000
 items and the probe never runs. PyTorch skips about 10% of batches and detects it at step
 31. The same check detected it in TensorFlow (step 70) in an earlier run with otherwise
-identical settings, so this is a sample-size effect: larger datasets, more epochs,
+identical settings, and in the vision part of a full run (10,000 training images) it was
+detected on all 3 seeds. So this is a sample-size effect: larger datasets, more epochs,
 `full_first`/`every` settings that inspect more batches, or `async_=False` all avoid it.
 
 ### Extra warnings on buggy runs
@@ -41,6 +42,16 @@ Overhead is measured as the median of 3 epochs in quick mode. Two quick runs on 
 machine gave TensorFlow custom-loop overheads of +42.4% and +3.4%, and JAX overheads of
 -14.7% and +0.6%. With 3 repeats on a shared CPU these numbers are noisy; use the `--full`
 run (5 repeats) for decisions. No GPU was available, so all numbers are CPU only.
+
+## Partial full run
+
+A `--full` run (3 seeds, 10,000 CIFAR-10 training images) was stopped after its vision part
+(155 runs) because the machine ran low on memory; the text and tabular parts and the
+overhead measurement did not run, and no result files were written. From its log: every
+one of the 14 vision bugs was detected on all 3 seeds in PyTorch, TensorFlow and JAX, and
+none of the 29 clean vision runs raised a false warning. The runner now saves results after
+every run and releases framework state between runs; see the benchmark README for memory
+needs.
 
 ## Found outside the benchmark
 
