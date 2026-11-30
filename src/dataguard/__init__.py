@@ -10,7 +10,7 @@ from dataguard.core.report import DataGuardError
 from dataguard.core.sampler import SamplingPolicy
 from dataguard.core.session import Session, configure, get_session
 
-__version__ = "0.0.1"
+__version__ = "0.1.0"
 
 __all__ = [
     "DataGuardError",
