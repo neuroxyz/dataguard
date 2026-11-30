@@ -6,6 +6,7 @@ from dataguard.checks import (
     labels,
     nonfinite,
     normalization,
+    padding_mask,
     tokenizer,
 )
 from dataguard.checks.base import Check, CheckRegistry, register_check, registered_checks
@@ -18,6 +19,7 @@ __all__ = [
     "labels",
     "nonfinite",
     "normalization",
+    "padding_mask",
     "register_check",
     "registered_checks",
     "tokenizer",
