@@ -1,5 +1,9 @@
 site_name: DataGuard
 site_description: Catch silent data-pipeline bugs while your model trains.
+site_url: https://neuroxyz.github.io/dataguard/
+repo_url: https://github.com/neuroxyz/dataguard
+repo_name: neuroxyz/dataguard
+edit_uri: edit/main/docs/
 theme:
   name: material
   features:

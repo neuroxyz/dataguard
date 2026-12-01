@@ -106,33 +106,33 @@ expected check reported the injected bug at warning or error level.
 | **clean runs with any false warning** | | 0/11 | 0/11 | 0/11 |
 | **epoch-time overhead (CPU)** | | +7.2% | +3.4% loop, +11.4% Keras fit | +0.6% |
 
-The two misses are explained in [KNOWN_LIMITATIONS](benchmarks/KNOWN_LIMITATIONS.md): noisy
+The two misses are explained in [KNOWN_LIMITATIONS](https://github.com/neuroxyz/dataguard/blob/main/benchmarks/KNOWN_LIMITATIONS.md): noisy
 tabular copies are not fingerprinted, and in TensorFlow's fast training loop the
 asynchronous queue skipped enough batches that the label probe never reached its 2,000
 items. Overhead numbers come from 3 repeats on a shared CPU and vary between runs (see
 KNOWN_LIMITATIONS). Full tables, first-detection steps and the overhead chart are in
-[benchmarks/results](benchmarks/results/results.md); reproduce them with
+[benchmarks/results](https://github.com/neuroxyz/dataguard/blob/main/benchmarks/results/results.md); reproduce them with
 `python -m benchmarks.run --quick`.
 
 ## What it checks
 
 | check | catches |
 |---|---|
-| [`nonfinite`](docs/checks/nonfinite.md) | NaN or Inf in any float input |
-| [`normalization`](docs/checks/normalization.md) | unscaled [0, 255] pixels, scaled-but-not-normalized images, double normalization, constant inputs |
-| [`channel_layout`](docs/checks/channel_layout.md) | channel axis in the wrong place, NCHW/NHWC mismatch, BGR hint |
-| [`labels`](docs/checks/labels.md) | out-of-range labels, float class labels, broken one-hot rows, training data sorted by label, skewed batches |
-| [`tokenizer`](docs/checks/tokenizer.md) | token ids outside the vocabulary, many unknown tokens, wrong pad id, missing BOS |
-| [`padding_mask`](docs/checks/padding_mask.md) | masks that attend padding, inverted or all-ones masks, mixed padding sides, right padding for causal LMs |
-| [`split_overlap`](docs/checks/split_overlap.md) | exact and near-duplicate items shared by train and val/test, with an overlap-rate estimate |
-| [`val_augmentation`](docs/checks/val_augmentation.md) | random flips or crops applied to validation data |
-| [`label_consistency`](docs/checks/label_consistency.md) | inputs coming back with different labels (labels shuffled separately) |
-| [`label_learnability`](docs/checks/label_learnability.md) | labels no more predictable than shuffled ones (a one-time misalignment) |
-| [`split_drift`](docs/checks/split_drift.md) | validation preprocessed differently: normalization, value range, RGB vs BGR, token lengths, padding side, label sets |
-| [`empty_batch`](docs/checks/empty_batch.md) | batches with zero items |
+| [`nonfinite`](https://github.com/neuroxyz/dataguard/blob/main/docs/checks/nonfinite.md) | NaN or Inf in any float input |
+| [`normalization`](https://github.com/neuroxyz/dataguard/blob/main/docs/checks/normalization.md) | unscaled [0, 255] pixels, scaled-but-not-normalized images, double normalization, constant inputs |
+| [`channel_layout`](https://github.com/neuroxyz/dataguard/blob/main/docs/checks/channel_layout.md) | channel axis in the wrong place, NCHW/NHWC mismatch, BGR hint |
+| [`labels`](https://github.com/neuroxyz/dataguard/blob/main/docs/checks/labels.md) | out-of-range labels, float class labels, broken one-hot rows, training data sorted by label, skewed batches |
+| [`tokenizer`](https://github.com/neuroxyz/dataguard/blob/main/docs/checks/tokenizer.md) | token ids outside the vocabulary, many unknown tokens, wrong pad id, missing BOS |
+| [`padding_mask`](https://github.com/neuroxyz/dataguard/blob/main/docs/checks/padding_mask.md) | masks that attend padding, inverted or all-ones masks, mixed padding sides, right padding for causal LMs |
+| [`split_overlap`](https://github.com/neuroxyz/dataguard/blob/main/docs/checks/split_overlap.md) | exact and near-duplicate items shared by train and val/test, with an overlap-rate estimate |
+| [`val_augmentation`](https://github.com/neuroxyz/dataguard/blob/main/docs/checks/val_augmentation.md) | random flips or crops applied to validation data |
+| [`label_consistency`](https://github.com/neuroxyz/dataguard/blob/main/docs/checks/label_consistency.md) | inputs coming back with different labels (labels shuffled separately) |
+| [`label_learnability`](https://github.com/neuroxyz/dataguard/blob/main/docs/checks/label_learnability.md) | labels no more predictable than shuffled ones (a one-time misalignment) |
+| [`split_drift`](https://github.com/neuroxyz/dataguard/blob/main/docs/checks/split_drift.md) | validation preprocessed differently: normalization, value range, RGB vs BGR, token lengths, padding side, label sets |
+| [`empty_batch`](https://github.com/neuroxyz/dataguard/blob/main/docs/checks/empty_batch.md) | batches with zero items |
 
-Documentation: [frameworks](docs/frameworks.md) (DDP, `tf.distribute`, multi-host JAX),
-[configuration](docs/configuration.md), [FAQ](docs/faq.md).
+Documentation: [frameworks](https://github.com/neuroxyz/dataguard/blob/main/docs/frameworks.md) (DDP, `tf.distribute`, multi-host JAX),
+[configuration](https://github.com/neuroxyz/dataguard/blob/main/docs/configuration.md), [FAQ](https://github.com/neuroxyz/dataguard/blob/main/docs/faq.md).
 
 ## How it relates to other tools
 
@@ -149,13 +149,13 @@ DataGuard inspects a sample of batches and items, so rare problems can be missed
 statistical checks need a few batches (some need two epochs or two validation passes) before
 they report. Some checks are heuristics with known false positives, documented on each check
 page. Measured misses and false positives from the benchmark are listed in
-[benchmarks/KNOWN_LIMITATIONS.md](benchmarks/KNOWN_LIMITATIONS.md).
+[benchmarks/KNOWN_LIMITATIONS.md](https://github.com/neuroxyz/dataguard/blob/main/benchmarks/KNOWN_LIMITATIONS.md).
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Run `ruff check .`, `mypy` and `pytest` before
+See [CONTRIBUTING.md](https://github.com/neuroxyz/dataguard/blob/main/CONTRIBUTING.md). Run `ruff check .`, `mypy` and `pytest` before
 sending changes.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](https://github.com/neuroxyz/dataguard/blob/main/LICENSE).
