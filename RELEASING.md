@@ -6,17 +6,42 @@ API token is stored anywhere.
 
 ## One-time setup
 
-1. Push the repository to GitHub and note `OWNER/REPO`.
-2. Add the project URLs to `pyproject.toml` under `[project.urls]` (`Homepage`,
-   `Documentation`, `Source`, `Changelog`) and a `repo_url` to `mkdocs.yml`.
-3. On <https://pypi.org/manage/account/publishing/> add a *pending publisher*:
-   project `dataguard-ml`, owner `OWNER`, repository `REPO`, workflow `release.yml`,
+The main repository is <https://github.com/neuroxyz/dataguard>. Releases, issues and pull
+requests live there; GitLab holds a read-only mirror (see below).
+
+1. Create the GitHub organization `neuroxyz` and an empty repository `dataguard` (no README
+   or license; the repository already has both), then push:
+   `git remote add origin git@github.com:neuroxyz/dataguard.git && git push -u origin main`.
+2. On <https://pypi.org/manage/account/publishing/> add a *pending publisher*:
+   project `dataguard-ml`, owner `neuroxyz`, repository `dataguard`, workflow `release.yml`,
    environment `pypi`.
-4. Do the same on <https://test.pypi.org/manage/account/publishing/> with environment
+3. Do the same on <https://test.pypi.org/manage/account/publishing/> with environment
    `testpypi`.
-5. In the GitHub repository settings create the environments `pypi` and `testpypi`
+4. In the GitHub repository settings create the environments `pypi` and `testpypi`
    (optionally with required reviewers), and enable GitHub Pages with "GitHub Actions" as
-   the source for the documentation workflow.
+   the source for the documentation workflow. The docs are then served at
+   <https://neuroxyz.github.io/dataguard/>.
+
+### GitLab mirror
+
+The GitLab project `neuroxyz/dataguard` only mirrors GitHub, so there is a single place
+that runs CI and publishes:
+
+1. Create the project `neuroxyz/dataguard` on GitLab, empty, and keep it in sync in one of
+   two ways:
+   - Pull mirroring (GitLab Premium, or a self-managed instance): Settings > Repository >
+     Mirroring repositories, URL `https://github.com/neuroxyz/dataguard.git`, direction
+     *Pull*. GitLab then follows GitHub on its own.
+   - Free tier: let every push from your machine go to both remotes:
+     ```bash
+     git remote set-url --add --push origin git@github.com:neuroxyz/dataguard.git
+     git remote set-url --add --push origin git@gitlab.com:neuroxyz/dataguard.git
+     git push origin main --tags
+     ```
+     Changes merged on GitHub reach GitLab with your next push after `git pull`.
+2. Settings > General > Visibility, project features and permissions: turn off Issues,
+   Merge requests and CI/CD, and point the project description to the GitHub repository.
+   Reports then end up in one place, and a second pipeline can never publish to PyPI.
 
 ## Every release
 
@@ -34,7 +59,7 @@ API token is stored anywhere.
 ## Manual fallback
 
 PyPI trusted publishing also supports GitLab CI/CD, but this repository only ships a GitHub
-Actions workflow; hosting on GitLab needs an equivalent `.gitlab-ci.yml` job. Without
+Actions workflow; publishing from GitLab would need an equivalent `.gitlab-ci.yml` job. Without
 trusted publishing, build and upload from a clean checkout with a token kept in the
 keyring, never in the repository:
 
