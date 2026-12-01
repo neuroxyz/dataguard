@@ -13,7 +13,7 @@ import dataguard
 
 def test_public_api() -> None:
     assert {"Finding", "Session", "configure", "watch"} <= set(dataguard.__all__)
-    assert dataguard.__version__ == "0.1.0"
+    assert dataguard.__version__ == "0.1.0rc1"
 
 
 def test_watch_rejects_bad_arguments() -> None:

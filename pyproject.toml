@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "dataguard-ml"
-version = "0.1.0"
+version = "0.1.0rc1"
 description = "Catch silent data-pipeline bugs while your model trains, in PyTorch, TensorFlow and JAX."
 readme = "README.md"
 license = "MIT"
